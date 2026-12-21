@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /og/
+Disallow: /preview/
+
+Sitemap: https://manouzi.dev/sitemap.xml
