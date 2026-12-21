@@ -12,13 +12,23 @@
   voile.setAttribute('role', 'status');
   voile.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-content:center;gap:.75rem;padding:1.5rem;text-align:center;background:Canvas;color:CanvasText;font:1.05rem/1.5 system-ui,sans-serif';
   voile.innerHTML = '<p style="margin:0"></p><progress max="3" value="0" style="width:min(16rem,70vw);margin:auto"></progress>';
-  const dire = (texte, n) => { voile.firstChild.textContent = texte; if (n === undefined) voile.lastChild.remove(); else voile.lastChild.value = n; };
+  const barre = voile.lastChild;
+  const dire = (texte, n) => { voile.firstChild.textContent = texte; if (n === undefined) barre.remove(); else barre.value = n; };
   dire('Python démarre dans ton navigateur. La première fois, cela prend quelques secondes.', 0);
+  // en attendant, un écran de l'outil
+  const apercu = new Image();
+  apercu.alt = '';
+  apercu.src = `/projets/${outil}-1-800.webp`;
+  apercu.style.cssText = 'width:min(46rem,88vw);max-height:55vh;object-fit:cover;object-position:top left;border-radius:6px;box-shadow:0 1rem 3rem #0003;margin:1rem auto 0';
+  const legende = document.createElement('p');
+  legende.style.cssText = 'margin:0;font-size:.9rem';
+  legende.textContent = 'Image de l’outil en marche. Il sera utilisable dès que Python sera prêt.';
+  voile.append(apercu, legende);
   document.body.append(voile);
 
   const pret = new Promise((ok, non) => {
     travailleur.onmessage = ({ data }) => {
-      if (data.etape) voile.lastChild.value = data.etape;
+      if (data.etape) barre.value = data.etape;
       else if (data.pret) ok();
       else if (data.panne) non(new Error(data.panne));
       else { attente.get(data.id)?.(data); attente.delete(data.id); }
@@ -61,5 +71,6 @@
   }, (e) => {
     console.warn(e);
     dire('Cet outil n’a pas pu démarrer dans ce navigateur. La page du projet montre ses écrans.');
+    legende.remove();
   });
 })();
