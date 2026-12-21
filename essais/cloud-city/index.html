@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud City : ce chiffre est-il diffusable ?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evitement" href="#verdict">Aller à la réponse</a>
+<header>
+  <p class="nom">Cloud City</p>
+  <p class="promesse">Chaque matin, Lumen envoie ses ventes dans un fichier. Cloud City dit si le total peut être diffusé, et le prouve ligne par ligne. <span class="doux">Données fictives, tout reste sur cet ordinateur.</span></p>
+</header>
+<div id="erreur" role="alert"></div>
+<main>
+  <section id="verdict" tabindex="-1" aria-label="Réponse"></section>
+  <section aria-labelledby="t-situations">
+    <h2 id="t-situations">Explorer une situation</h2>
+    <div id="situations"></div>
+  </section>
+  <section aria-labelledby="t-trajet">
+    <h2 id="t-trajet">D'où vient ce total ?</h2>
+    <p class="chapeau">Chaque ligne du fichier avance d'étape en étape. Celles qui s'arrêtent ne comptent pas. Choisis une ligne ou une étape pour voir la preuve.</p>
+    <div id="trajet"></div>
+    <div id="etape"></div>
+  </section>
+  <section aria-labelledby="t-pont">
+    <h2 id="t-pont">Pourquoi le chiffre a changé ?</h2>
+    <div id="pont"></div>
+  </section>
+  <section aria-labelledby="t-atelier">
+    <h2 id="t-atelier">Et si le lot était différent ?</h2>
+    <p class="chapeau">Change un montant, retire ou double une ligne, puis contrôle. Le fichier reçu n'est jamais modifié : ta version s'ajoute aux autres.</p>
+    <div id="atelier"></div>
+  </section>
+  <section aria-label="Historique">
+    <details id="historique"><summary id="t-journal">Journal des tentatives</summary><div id="journal"></div></details>
+    <div id="remise"></div>
+  </section>
+</main>
+<div id="annonce" class="invisible" role="status"></div>
+<noscript>Cette page a besoin de JavaScript.</noscript>
+<script src="../pont.js" data-outil="cloud-city"></script>
+</body>
+</html>

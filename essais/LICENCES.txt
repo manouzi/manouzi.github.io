@@ -1,0 +1,9 @@
+Les outils de ce dossier (mirror, prism, blackout, verdict, cloud-city, relais, fabrik)
+  © Hamza Manouzi, tous droits réservés. Données fictives.
+  The tools in this folder are © Hamza Manouzi, all rights reserved. Fictional data.
+
+Ce que la page charge en plus / Third-party components:
+  Pyodide        Mozilla Public License 2.0   https://github.com/pyodide/pyodide
+  Python         PSF License Version 2        https://docs.python.org/3/license.html
+  SQLite         domaine public / public domain
+  SQLGlot        MIT License                  https://github.com/tobymao/sqlglot (texte dans python/sqlglot.zip)

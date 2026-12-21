@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackout · Enquête sur un chiffre de nuit</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header>
+  <div class="barre">
+    <a class="marque" href="#accueil">Blackout</a>
+    <a id="nav-incident" href="#incident/enqueter">Incident guidé</a>
+    <a id="nav-nuits" href="#nuits">Nuits inconnues</a>
+  </div>
+</header>
+<div id="affaire" hidden></div>
+<p id="message" role="alert" hidden></p>
+<main id="contenu" tabindex="-1"><p>Chargement…</p></main>
+<footer>
+  <span>Lumen et ses ventes sont fictifs. Rien ne quitte ce PC.</span>
+  <button type="button" id="tout-effacer">Tout effacer</button>
+</footer>
+<p id="annonce" class="invisible" aria-live="polite"></p>
+<dialog id="confirmation" aria-labelledby="confirmation-titre">
+  <h2 id="confirmation-titre"></h2>
+  <p id="confirmation-texte"></p>
+  <div class="rang">
+    <button type="button" id="annuler">Garder ma partie</button>
+    <button type="button" id="confirmer" class="principal">Effacer et recommencer</button>
+  </div>
+</dialog>
+<noscript>Cette enquête a besoin de JavaScript.</noscript>
+<script src="../pont.js" data-outil="blackout"></script>
+</body>
+</html>

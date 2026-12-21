@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrik : faut-il répartir ce travail ?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="entete">
+  <p class="marque">Fabrik</p>
+  <h1>Faut-il répartir ce travail entre trois machines&nbsp;?</h1>
+  <p class="consigne">Déplace les tâches, allonge les transferts, doute des durées. Fabrik dit si répartir fait gagner du temps, et si tu peux t’y fier.</p>
+  <p class="reprise" id="reprise" hidden></p>
+</header>
+
+<main>
+<section class="banc" aria-label="Frise et commandes">
+  <div class="prochaine" id="prochaine">
+    <p><span class="prochaine-nom">À faire maintenant</span> <span id="prochaine-texte"></span></p>
+    <button type="button" class="principal" id="prochaine-action"></button>
+  </div>
+
+  <div class="bilan">
+    <div class="verdict" id="verdict">
+      <p class="verdict-titre" id="verdict-titre"></p>
+      <p class="verdict-raison"><strong id="decision-titre"></strong> <span id="decision-raison"></span></p>
+    </div>
+    <div class="balance" id="balance" role="img"></div>
+  </div>
+
+  <div class="reglages">
+    <label for="curseur-t">Durée d’un transfert, T</label>
+    <input type="range" id="curseur-t" min="0" step="1">
+    <output id="valeur-t" for="curseur-t"></output>
+    <label for="curseur-marge">Si les durées étaient fausses de</label>
+    <input type="range" id="curseur-marge" min="0" step="1">
+    <output id="valeur-marge" for="curseur-marge"></output>
+  </div>
+
+  <div class="frise">
+    <div class="etiquettes" id="etiquettes"></div>
+    <div class="plateau" id="plateau" role="group" aria-label="Frise des trois postes, en secondes"></div>
+  </div>
+
+  <ul class="legende" aria-label="Légende">
+    <li><span class="cle cle-tache"></span>Calcul</li>
+    <li><span class="cle cle-transfert"></span>Transfert</li>
+    <li><span class="cle cle-attente"></span>Attente d’une entrée</li>
+    <li><span class="cle cle-doute"></span>Fin selon les erreurs</li>
+    <li class="aide">Tâche sélectionnée : <kbd>↑</kbd> <kbd>↓</kbd> change de poste, <kbd>←</kbd> <kbd>→</kbd> inverse A et B.</li>
+  </ul>
+
+  <div class="commandes">
+    <button type="button" id="cmd-pc1">Tout sur PC 1</button>
+    <button type="button" id="cmd-essai">Répartir pour essayer</button>
+    <button type="button" id="cmd-chercher">Chercher le plus rapide</button>
+    <span class="commandes-fin">
+      <button type="button" id="cmd-annuler" class="discret">Annuler</button>
+      <button type="button" id="cmd-zero" class="discret">Remettre à zéro</button>
+    </span>
+  </div>
+  <p class="annonce" id="annonce" role="status"></p>
+</section>
+
+<div class="duo">
+  <section aria-labelledby="titre-explication">
+    <h2 id="titre-explication"></h2>
+    <div id="explication"></div>
+  </section>
+
+  <section aria-labelledby="titre-hypotheses">
+    <div class="ligne-titre">
+      <h2 id="titre-hypotheses">Durées, en secondes</h2>
+      <label class="jeu">Exemple fictif <select id="jeu"></select></label>
+    </div>
+    <div class="defile">
+      <table class="hypotheses">
+        <thead id="tete-hypotheses"></thead>
+        <tbody id="corps-hypotheses"></tbody>
+      </table>
+    </div>
+    <p class="erreur" id="erreur-duree" role="alert"></p>
+    <p class="note" id="note-durees">Plusieurs essais dans une case : <code>48 ; 52 ; 50</code>. Fabrik retient la médiane et garde l’écart entre essais. Un chrono s’écrit aussi <code>1:32</code>.</p>
+  </section>
+</div>
+
+<section aria-labelledby="titre-bascules">
+  <h2 id="titre-bascules">Quelle durée ferait changer la décision&nbsp;?</h2>
+  <div id="bascules"></div>
+</section>
+
+<section aria-labelledby="titre-recherche" id="section-recherche">
+  <h2 id="titre-recherche">Les plus rapides</h2>
+  <div id="recherche"></div>
+  <h3 id="titre-courbe">Selon la durée d’un transfert</h3>
+  <ul class="legende" id="legende-courbe"></ul>
+  <div class="courbe" id="courbe"><svg id="courbe-svg" role="img" aria-label="Fin du projet selon T. Les mêmes valeurs sont dans le tableau sous la courbe."></svg><div class="bulle" id="bulle" hidden></div></div>
+  <details>
+    <summary>Lire les valeurs en tableau</summary>
+    <div class="defile"><table id="table-courbe"></table></div>
+  </details>
+</section>
+
+<section aria-labelledby="titre-comparaison">
+  <h2 id="titre-comparaison">Comparer et garder</h2>
+  <div class="figees" id="figees"></div>
+  <div id="comparaison"></div>
+  <div class="commandes">
+    <button type="button" id="telecharger">Exporter la note</button>
+    <button type="button" id="copier">Copier la note</button>
+    <button type="button" id="ouvrir">Rouvrir une note</button>
+    <input type="file" id="fichier" accept=".md,.txt,text/markdown,text/plain" hidden>
+  </div>
+  <p class="annonce" id="annonce-export" role="status"></p>
+  <p class="note">Ton travail reste dans ce navigateur, sur cet appareil. La note Markdown se lit dans Obsidian et se rouvre ici.</p>
+  <details id="apercu">
+    <summary>Voir la note</summary>
+    <textarea id="markdown" readonly rows="16" aria-label="Contenu de la note exportée"></textarea>
+  </details>
+</section>
+
+<section aria-label="Limites et méthode">
+  <details>
+    <summary>Ce que ce modèle ne dit pas</summary>
+    <ul id="limites"></ul>
+  </details>
+  <details>
+    <summary>Utiliser les durées de mes vraies machines</summary>
+    <ol>
+      <li>Renommer les trois tâches dans le tableau : deux tâches indépendantes, puis une qui a besoin des deux.</li>
+      <li>Commencer par la durée que Fabrik signale comme décisive. Les autres peuvent rester estimées.</li>
+      <li>Chronométrer au moins cinq fois dans les mêmes conditions, et saisir tous les essais.</li>
+      <li>Régler la marge d’erreur pour les durées non chronométrées.</li>
+    </ol>
+    <p>Cinq essais donnent un ordre de grandeur. Un jour plus lent que les cinq reste possible, et le pire cas affiché ne le connaît pas.</p>
+  </details>
+</section>
+</main>
+
+<script src="moteur.js"></script>
+<script src="projet.js"></script>
+<script src="doute.js"></script>
+<script src="recit.js"></script>
+<script src="interface.js"></script>
+</body>
+</html>

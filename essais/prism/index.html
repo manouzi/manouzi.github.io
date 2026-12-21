@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism · Renommer une colonne sans casser un chiffre</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="barre">
+    <p class="marque">Prism</p>
+    <p class="contexte">Renommer une colonne sans casser un chiffre. <span id="projet"></span></p>
+    <button type="button" id="relire">Relire les fichiers</button>
+    <button type="button" id="zero">Remettre à zéro</button>
+  </div>
+  <form id="question">
+    <h1>Que se passe-t-il si je renomme
+      <label><span class="cache">Colonne à renommer</span><select id="colonne"></select></label>
+      en
+      <label><span class="cache">Nouveau nom</span><input id="nouveau" autocomplete="off" spellcheck="false" maxlength="63" placeholder="nouveau_nom"></label>&nbsp;?
+    </h1>
+    <button type="submit" class="principal" id="essayer">Essayer ce renommage</button>
+    <button type="button" id="annuler" hidden>Abandonner l'essai</button>
+  </form>
+  <p id="constat"></p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <ul id="alertes" aria-label="À savoir avant de lire les résultats" hidden></ul>
+</header>
+<main>
+  <section id="zone-carte" aria-label="Carte des dépendances">
+    <ul id="legende" aria-label="Légende des liens"></ul>
+    <div id="carte" role="group" aria-label="De la table, à gauche, aux indicateurs, à droite"></div>
+  </section>
+  <div id="etapes" role="tablist" aria-label="Étapes"></div>
+  <section id="panneau" role="tabpanel" tabindex="-1"></section>
+  <details id="zone-limites"><summary>Ce que Prism ne permet pas de conclure</summary><ul id="limites"></ul></details>
+</main>
+<script src="../pont.js" data-outil="prism"></script>
+</body>
+</html>

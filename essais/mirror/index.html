@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirror · Peut-on basculer ?</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+  <a class="evitement" href="#vues">Aller au contenu</a>
+  <header class="entete large">
+    <div>
+      <h1>Peut-on basculer vers le nouveau système&nbsp;?</h1>
+      <p>Mirror compare deux extractions de facturation, pièce par pièce. Il montre ce qui empêche la bascule. Vous tranchez.</p>
+    </div>
+    <p id="contexte"></p>
+  </header>
+
+  <nav class="etapes large" aria-label="Étapes">
+    <a href="#/comparer"><b>Comparer</b><span id="e-comparer"></span></a>
+    <a href="#/expliquer"><b>Expliquer</b><span id="e-expliquer"></span></a>
+    <a href="#/contester"><b>Contester</b><span id="e-contester"></span></a>
+    <a href="#/decider"><b>Décider</b><span id="e-decider"></span></a>
+  </nav>
+
+  <div id="guide" class="guide large">
+    <div role="status"><p id="guide-texte"></p><ul id="guide-raisons"></ul></div>
+    <button id="action" class="principal" type="button" hidden></button>
+  </div>
+  <div id="erreur" class="erreur large" role="alert" hidden></div>
+
+  <main id="vues" class="large" tabindex="-1">
+    <section id="comparer" aria-labelledby="t1" hidden>
+      <h2 id="t1" tabindex="-1"></h2>
+      <div id="totaux" class="totaux"></div>
+      <div id="avant-calcul" hidden>
+        <p>Voici les mêmes pièces dans les deux fichiers. Les formats et les signes diffèrent : voyez-vous ce qui cloche&nbsp;?</p>
+        <div class="bruts"><pre id="brut-source" tabindex="0"></pre><pre id="brut-cible" tabindex="0"></pre></div>
+      </div>
+      <div id="apres-calcul" hidden>
+        <div class="verdict">
+          <div>
+            <h3>Contrôles réalisés</h3>
+            <ul id="controles" class="controles"></ul>
+          </div>
+          <div>
+            <div id="avis" class="avis"></div>
+            <div id="schema"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expliquer" aria-labelledby="t2" hidden>
+      <h2 id="t2" tabindex="-1">D'où vient chaque écart&nbsp;?</h2>
+      <div data-resultat>
+        <div class="filtres">
+          <fieldset id="filtres"></fieldset>
+          <label>Chercher une pièce <input id="recherche" type="search" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="examen">
+          <div>
+            <div class="defile">
+              <table class="pieces">
+                <thead><tr><th scope="col">Source</th><th scope="col">Pièce</th><th scope="col">Écart</th><th scope="col">Cible</th><th scope="col">Arbitrage</th></tr></thead>
+                <tbody id="pieces"></tbody>
+              </table>
+            </div>
+            <p id="note-pieces" class="discret" hidden></p>
+          </div>
+          <div id="detail" class="detail" tabindex="-1"></div>
+        </div>
+      </div>
+      <p class="discret" data-vide>Lancez d'abord la comparaison.</p>
+    </section>
+
+    <section id="contester" aria-labelledby="t3" hidden>
+      <h2 id="t3" tabindex="-1">Et si une ligne changeait&nbsp;?</h2>
+      <p>Vous modifiez ici un brouillon. La livraison reçue reste intacte, et une simulation ne peut pas être décidée.</p>
+      <h3>Essayer un cas</h3>
+      <div id="cas" class="cas"></div>
+      <h3>Ou modifier les fichiers</h3>
+      <div class="editeurs">
+        <div>
+          <label for="edit-source">source.csv <small>centimes signés</small></label>
+          <div class="editeur"><div class="gouttiere" aria-hidden="true"></div><textarea id="edit-source" wrap="off" spellcheck="false" autocomplete="off"></textarea></div>
+        </div>
+        <div>
+          <label for="edit-cible">cible.csv <small>euros positifs</small></label>
+          <div class="editeur"><div class="gouttiere" aria-hidden="true"></div><textarea id="edit-cible" wrap="off" spellcheck="false" autocomplete="off"></textarea></div>
+        </div>
+      </div>
+      <details id="bloc-perimetre">
+        <summary>Périmètre et date d'arrêté déclarés</summary>
+        <div class="defile"><table class="perimetre" id="perimetre"></table></div>
+      </details>
+      <div class="actions">
+        <button id="simuler" type="button">Comparer ce brouillon</button>
+        <button id="reprendre" type="button">Revenir à la livraison reçue</button>
+        <button id="annuler" type="button" hidden>Retrouver le brouillon précédent</button>
+        <span id="sauvegarde" class="discret" role="status"></span>
+      </div>
+      <div id="evolution"></div>
+    </section>
+
+    <section id="decider" aria-labelledby="t4" hidden>
+      <h2 id="t4" tabindex="-1">Que décidez-vous&nbsp;?</h2>
+      <p class="discret" data-vide>Lancez d'abord la comparaison.</p>
+      <div data-resultat>
+        <div id="bilan"></div>
+        <form id="decision" class="formulaire"></form>
+        <div class="actions">
+          <button id="lire-rapport" type="button">Lire le rapport</button>
+          <button data-export="rapport.md" type="button">Télécharger le rapport</button>
+          <button data-export="resultat.json" type="button">Télécharger le JSON</button>
+        </div>
+      </div>
+      <article id="document" class="document" tabindex="-1" hidden></article>
+
+      <h3 id="t-livraison" tabindex="-1">Recevoir une nouvelle livraison</h3>
+      <p>Quand le système a été corrigé, déposez ici la nouvelle extraction. Vos arbitrages suivent, sauf si les valeurs ont changé.</p>
+      <form id="livraison" class="formulaire">
+        <div class="deux">
+          <label>Extraction source <small>vide : reprise à l'identique</small><input id="f-source" type="file" accept=".csv,.txt,text/csv"></label>
+          <label>Extraction cible <small>vide : reprise à l'identique</small><input id="f-cible" type="file" accept=".csv,.txt,text/csv"></label>
+          <label>Arrêté de la source<input id="l-source" autocomplete="off" required></label>
+          <label>Arrêté de la cible<input id="l-cible" autocomplete="off" required></label>
+        </div>
+        <label>Ce qui a changé <small>facultatif</small><input id="l-note" maxlength="300" autocomplete="off"></label>
+        <div class="actions">
+          <button type="submit">Recevoir et comparer</button>
+          <button id="exemple" type="button">Utiliser la livraison d'exemple</button>
+        </div>
+      </form>
+
+      <div id="historique"></div>
+      <details>
+        <summary>Sur quoi repose l'avis</summary>
+        <div data-resultat>
+          <h3>Règle</h3><p id="regle"></p>
+          <h3>Ce que Mirror ne contrôle pas</h3><ul id="hors"></ul>
+        </div>
+        <h3>Contrat de conversion</h3><pre id="contrat" tabindex="0"></pre>
+      </details>
+      <details>
+        <summary>Recommencer l'exercice</summary>
+        <p>Retour à la livraison 1. L'historique est rangé dans <code>travail/archives</code>, il n'est pas effacé.</p>
+        <button id="zero" type="button">Archiver et recommencer</button>
+      </details>
+    </section>
+  </main>
+<script src="../pont.js" data-outil="mirror"></script>
+</body>
+</html>

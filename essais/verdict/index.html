@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verdict</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header>
+    <strong class="marque">Verdict</strong>
+    <nav aria-label="Parcours">
+      <a href="#eprouver">Éprouver mes contrôles</a>
+      <a href="#enqueter">Enquêter sur un chiffre</a>
+      <a href="#rendre">Rendre des comptes</a>
+    </nav>
+    <div class="outils">
+      <button type="button" id="annuler" class="discrete" hidden>Annuler</button>
+      <button type="button" id="remise-a-zero" class="discrete">Remettre à zéro</button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <p id="panne-reseau" class="alerte" role="alert" hidden></p>
+    <p id="annonce" class="hors-ecran" role="status"></p>
+
+    <section id="vue-eprouver" aria-labelledby="t-eprouver">
+      <h1 id="t-eprouver">Quelles erreurs mes tests peuvent-ils réellement détecter ?</h1>
+      <p class="chapeau">
+        Lumen loue du matériel audiovisuel. Voici son CA net de juin 2026, par pays. Le calcul est juste.
+        Verdict le sabote de six façons, une à la fois, pour voir si vos contrôles réagissent.
+      </p>
+
+      <div id="conseil" class="conseil">
+        <div class="conseil-texte">
+          <h2 id="conseil-titre"></h2>
+          <p id="conseil-texte"></p>
+          <form id="prediction" hidden>
+            <fieldset>
+              <legend>Avant de lancer, que va changer ce contrôle ?</legend>
+              <label><input type="radio" name="prevu" value="rien"> Rien, le score reste le même</label>
+              <label><input type="radio" name="prevu" value="mieux"> Au moins une erreur de plus est détectée</label>
+              <label><input type="radio" name="prevu" value="alerte"> Le calcul juste déclenche une fausse alerte</label>
+            </fieldset>
+          </form>
+        </div>
+        <button type="button" id="action" class="principal"></button>
+      </div>
+
+      <div class="banc">
+        <div class="suite">
+          <fieldset id="controles">
+            <legend>Mes contrôles</legend>
+          </fieldset>
+          <div id="score"></div>
+          <div id="matrice"></div>
+        </div>
+        <div id="detail" class="trajet" tabindex="-1" aria-live="off"></div>
+      </div>
+
+      <details id="editeur">
+        <summary>Changer les données ou les attentes <span id="marque-modifie" class="etiquette" hidden>jeu modifié</span></summary>
+        <div class="edition">
+          <div>
+            <div class="ligne">
+              <label for="choix-jeu">Jeu d’essai</label>
+              <select id="choix-jeu"></select>
+            </div>
+            <p id="note-jeu" class="discret"></p>
+            <div class="defile">
+              <table id="table-pieces">
+                <caption class="hors-ecran">Pièces du jeu, montants en centimes</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Pièce</th><th scope="col">Date</th><th scope="col">Pays</th>
+                    <th scope="col">État</th><th scope="col" class="nombre">Net (centimes)</th>
+                    <th scope="col"><span class="hors-ecran">Retirer</span></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="ligne">
+              <button type="button" id="ajouter-piece">Ajouter une pièce</button>
+              <button type="button" id="retablir" hidden>Rétablir le jeu d’origine</button>
+            </div>
+          </div>
+          <div>
+            <h3>Attentes, en centimes</h3>
+            <div id="attentes" class="champs"></div>
+            <p class="discret">
+              Verdict ne les recalcule jamais. Si vous changez une pièce, refaites l’addition à la main.
+              Un pays laissé vide n’est pas attendu.
+            </p>
+            <h3>Mettre Verdict en difficulté</h3>
+            <div class="ligne">
+              <button type="button" id="essai-doublon">Dupliquer une pièce</button>
+              <button type="button" id="essai-absent">Effacer un montant</button>
+              <button type="button" id="essai-panne" aria-pressed="false">Mettre M4 en panne</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="vue-enqueter" aria-labelledby="t-enqueter" hidden>
+      <h1 id="t-enqueter">D’où vient ce chiffre faux ?</h1>
+      <p class="chapeau">
+        Un collègue conteste un rapport. Relevez ses chiffres : Verdict rejoue chaque cause possible
+        et écarte celles qui ne collent pas.
+      </p>
+      <div id="enquete-verrou" class="conseil" hidden>
+        <div class="conseil-texte">
+          <h2>Cette étape nomme les six erreurs</h2>
+          <p>Une erreur passe encore vos contrôles. Cherchez-la d’abord, ou ouvrez l’enquête maintenant.</p>
+        </div>
+        <button type="button" id="ouvrir-enquete" class="principal">Ouvrir l’enquête</button>
+      </div>
+      <div id="enquete-corps">
+        <div class="enquete">
+          <div>
+            <div class="ligne">
+              <button type="button" id="nouveau-rapport" class="principal">Recevoir un rapport à contester</button>
+              <button type="button" id="effacer-indices" class="discrete">Effacer les chiffres</button>
+            </div>
+            <h2 id="titre-rapport">Chiffres du rapport</h2>
+            <p id="aide-rapport" class="discret"></p>
+            <div id="indices"></div>
+          </div>
+          <div>
+            <div id="enquete-conclusion" class="conclusion" role="status"></div>
+            <div id="enquete-causes"></div>
+          </div>
+        </div>
+        <div id="enquete-trajet" class="trajet"></div>
+      </div>
+    </section>
+
+    <section id="vue-rendre" aria-labelledby="t-rendre" hidden>
+      <h1 id="t-rendre">Que puis-je affirmer, et avec quelle preuve ?</h1>
+      <p class="chapeau">Chaque fiche est recalculée à l’ouverture, avec le jeu et les contrôles en cours.</p>
+      <div class="ligne" id="choix-fiche" role="group" aria-label="Fiche affichée">
+        <button type="button" data-fiche="campagne">Campagne de tests</button>
+        <button type="button" data-fiche="indicateur">Définition de l’indicateur</button>
+        <button type="button" data-fiche="enquete">Enquête</button>
+        <button type="button" id="telecharger" class="principal" disabled>Télécharger en Markdown</button>
+      </div>
+      <pre id="fiche" tabindex="0" aria-label="Contenu de la fiche"></pre>
+    </section>
+  </main>
+
+  <footer>Données fictives. Votre travail reste dans ce navigateur ; « Remettre à zéro » l’efface.</footer>
+<script src="../pont.js" data-outil="verdict"></script>
+</body>
+</html>
