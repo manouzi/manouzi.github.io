@@ -7,3 +7,9 @@ Ce que la page charge en plus / Third-party components:
   Python         PSF License Version 2        https://docs.python.org/3/license.html
   SQLite         domaine public / public domain
   SQLGlot        MIT License                  https://github.com/tobymao/sqlglot (texte dans python/sqlglot.zip)
+
+Le jeu Veilleuse (veilleuse)
+  © Hamza Manouzi, tous droits réservés / all rights reserved.
+  Polices comprises dans le fichier / Fonts embedded in the file:
+  Averia Serif Libre, Klee One, Delius, Almendra, Kalam
+                 SIL Open Font License 1.1    https://openfontlicense.org
