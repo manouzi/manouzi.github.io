@@ -14,7 +14,7 @@
   voile.innerHTML = '<p style="margin:0"></p><progress max="3" value="0" style="width:min(16rem,70vw);margin:auto"></progress>';
   const barre = voile.lastChild;
   const dire = (texte, n) => { voile.firstChild.textContent = texte; if (n === undefined) barre.remove(); else barre.value = n; };
-  dire('Python démarre dans ton navigateur. La première fois, cela prend quelques secondes.', 0);
+  dire('Python démarre dans votre navigateur. La première fois, cela prend quelques secondes.', 0);
   // en attendant, un écran de l'outil
   const apercu = new Image();
   apercu.alt = '';
