@@ -51,11 +51,11 @@ export function dessinerAtelier(vue, zone, actions) {
     if (premier) zone.querySelector("#etat-brouillon").replaceChildren(...etatBrouillon());
   };
   const etatBrouillon = () => (brouillon.modifie
-    ? [`Brouillon du ${brouillon.jour}, gardé même si tu recharges la page. `, bouton("Repartir du lot affiché", "atelier-reprendre", () => { reprendre(vue); redessiner(); }, { classe: "lien" })]
+    ? [`Brouillon du ${brouillon.jour}, gardé même si vous rechargez la page. `, bouton("Repartir du lot affiché", "atelier-reprendre", () => { reprendre(vue); redessiner(); }, { classe: "lien" })]
     : ["Ce sont les lignes du lot affiché plus haut."]);
 
   if (vue.tentative?.masquees && !brouillon.modifie) {
-    zone.replaceChildren(el("p", { classe: "vide" }, "Ce lot est trop long pour être modifié ici. Ouvre un fichier plus court, ou choisis une situation."), ouvrirFichier(vue, actions));
+    zone.replaceChildren(el("p", { classe: "vide" }, "Ce lot est trop long pour être modifié ici. Ouvrez un fichier plus court, ou choisissez une situation."), ouvrirFichier(vue, actions));
     return;
   }
 
@@ -88,7 +88,7 @@ export function dessinerAtelier(vue, zone, actions) {
     el("p", { id: "etat-brouillon", classe: "doux" }, etatBrouillon()),
     enTexte ? texte : el("div", {},
       lignes.length ? [el("div", { classe: "atelier-tetes", "aria-hidden": "true" }, el("span"), el("span", {}, "Vente"), el("span", {}, "Montant en centimes")), el("ol", { classe: "atelier-lignes" }, lignes)] : el("p", { classe: "vide" }, "Le lot est vide."),
-      el("p", { classe: "doux" }, "Essaie null, true ou \"8000\" comme montant : le contrat ne les confond pas avec un nombre.")),
+      el("p", { classe: "doux" }, "Essayez null, true ou \"8000\" comme montant : le contrat ne les confond pas avec un nombre.")),
     el("div", { classe: "barre-actions" },
       enTexte ? null : bouton("Ajouter une vente", "atelier-ajouter", modifier(() => brouillon.lignes.push(nouvelle()), "atelier-ajouter")),
       bouton(enTexte ? "Revenir aux champs" : "Modifier le texte JSON", "atelier-mode", () => { enTexte = !enTexte; redessiner("atelier-mode"); })),
@@ -104,7 +104,7 @@ function ouvrirFichier(vue, actions) {
   const fichier = el("input", { type: "file", accept: ".jsonl,.ndjson,.json,.txt", required: true, "data-cle": "import-fichier" });
   return el("details", { classe: "import" }, el("summary", {}, "Contrôler un autre fichier"),
     el("form", { onsubmit: (e) => { e.preventDefault(); actions.importer(fichier.files[0], jour.value, TAILLE_MAX); } },
-      el("p", {}, "Un fichier JSON Lines avec les champs event_id, event_date, currency et net_ct. Il est lu sur cet ordinateur et n'en sort pas."),
+      el("p", {}, "Un fichier JSON Lines avec les champs event_id, event_date, currency et net_ct. Il est lu dans votre navigateur et n'en sort pas."),
       el("label", {}, "Fichier ", fichier), el("label", {}, "Jour du lot ", jour),
       el("button", { type: "submit", "data-cle": "import-envoyer" }, "Contrôler ce fichier")));
 }

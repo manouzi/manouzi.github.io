@@ -63,7 +63,7 @@ export const lettre = (type) => el("span", { class: `lettre ${type}`, title: TYP
 export async function appeler(chemin, options) {
   let reponse;
   try { reponse = await fetch(chemin, options); }
-  catch { throw new Error("Le serveur ne répond plus. Relance-le dans le terminal : ton travail est enregistré."); }
+  catch { throw new Error("Le serveur ne répond plus. Relancez-le dans le terminal : votre travail est enregistré."); }
   if (!reponse.ok) {
     const erreur = new Error((await reponse.json()).erreur);
     erreur.perime = reponse.status === 409;
@@ -80,5 +80,5 @@ export async function telecharger(chemin, nom) {
   const url = URL.createObjectURL(await (await appeler(chemin)).blob());
   el("a", { href: url, download: nom }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  dire(`${nom} est prêt dans tes téléchargements.`);
+  dire(`${nom} est prêt dans vos téléchargements.`);
 }

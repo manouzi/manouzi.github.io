@@ -66,7 +66,7 @@ function dessinerMur({ lignes, prix_prevu: prix }, rangeInitial, compact) {
   }));
 
   const bilan = h("p", { class: "bilan", "aria-live": "polite" });
-  const lecture = h("p", { class: "discret lecture" }, compact ? "" : "Survole un carré pour lire sa vente.");
+  const lecture = h("p", { class: "discret lecture" }, compact ? "" : "Survolez un carré pour lire sa vente.");
   const choix = { range: rangeInitial, teinte: "lot" };
   const appliquer = () => {
     const { places } = dispositions[choix.range];
@@ -159,7 +159,7 @@ function dessinerFrise(execution, { tentatives, prevision_centimes: prevision })
   const x = (iso) => G + (minutes(iso) - debut) * pas;
   const maximum = Math.max(prevision, ...tentatives.map((t) => t.ecriture?.total_centimes ?? 0));
   const y = (c) => BAS - (c / maximum) * (BAS - HAUT);
-  const lecture = h("p", { class: "lecture discret" }, "Survole une tentative, ou atteins-la avec Tab. Entrée ou un clic ouvre le détail du lot.");
+  const lecture = h("p", { class: "lecture discret" }, "Survolez une tentative, ou atteignez-la avec Tab. Entrée ou un clic ouvre le détail du lot.");
   const detail = h("div", { tabindex: -1 });
   const repere = h("line", { class: "repere", y1: 26, y2: BAS });
   const svg = h("svg", { width: L, height: 336, viewBox: `0 0 ${L} 336`, role: "group", "aria-label": "Frise de la nuit, heure simulée" });

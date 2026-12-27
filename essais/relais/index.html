@@ -235,7 +235,7 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
     <button type="button" data-vue="accueil"><span class="long">Mes sujets</span><span class="court">Sujets</span></button>
     <span class="ecart"></span>
     <button type="button" data-vue="saisie">Noter</button><span class="trait" aria-hidden="true"></span>
-    <button type="button" data-vue="sortie">Exporter</button><span class="hors">tu transfères le fichier</span>
+    <button type="button" data-vue="sortie">Exporter</button><span class="hors">vous transférez le fichier</span>
     <button type="button" data-vue="reprise">Reprendre</button>
     <span class="ecart"></span>
     <button type="button" data-vue="message"><span class="long">Demander un avis</span><span class="court">Avis</span></button>
@@ -249,12 +249,12 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
   <div id="avis" class="avis" role="status" hidden><span id="avis-texte" class="texte"></span><button type="button" id="avis-fermer">Fermer</button></div>
 
   <section id="vue-accueil" aria-labelledby="titre-accueil" hidden>
-    <h1 id="titre-accueil" tabindex="-1">Où en étais-tu ?</h1>
-    <p class="discret">Relais garde ta question, ta preuve et ton prochain geste quand tu changes de machine.</p>
+    <h1 id="titre-accueil" tabindex="-1">Où en étiez-vous ?</h1>
+    <p class="discret">Relais garde votre question, votre preuve et votre prochain geste quand vous changez de machine.</p>
     <div id="en-cours" class="avis" hidden><span id="en-cours-texte" class="texte"></span><button type="button" id="continuer">Continuer</button></div>
     <div class="portes">
-      <button type="button" class="porte principal" id="ouvrir"><strong>Je reprends</strong><span>Ouvre le fichier transféré ici, ou tous tes relais d’un coup.</span></button>
-      <button type="button" class="porte" id="arret"><strong>Je m’arrête ici</strong><span>Note où tu en es avant de changer de machine.</span></button>
+      <button type="button" class="porte principal" id="ouvrir"><strong>Je reprends</strong><span>Ouvrez le fichier transféré ici, ou tous vos relais d’un coup.</span></button>
+      <button type="button" class="porte" id="arret"><strong>Je m’arrête ici</strong><span>Notez où vous en êtes avant de changer de machine.</span></button>
     </div>
     <div class="sujets-tete"><h2 id="sujets-titre"></h2><span id="sujets-aide" class="aide"></span></div>
     <div id="sujets"></div>
@@ -288,27 +288,27 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
   </section>
 
   <section id="vue-resultat" aria-labelledby="titre-resultat" hidden>
-    <h1 id="titre-resultat" tabindex="-1">Qu’est-ce que ce geste t’a appris ?</h1>
+    <h1 id="titre-resultat" tabindex="-1">Qu’est-ce que ce geste vous a appris ?</h1>
     <p class="discret texte" id="resultat-rappel"></p>
     <div class="deux">
       <form id="retour" class="bloc" autocomplete="off">
-        <div class="champ"><label for="r-constat">Ce que tu as constaté</label><textarea id="r-constat" rows="3" required></textarea></div>
+        <div class="champ"><label for="r-constat">Ce que vous avez constaté</label><textarea id="r-constat" rows="3" required></textarea></div>
         <fieldset class="champ" id="r-doutes"><legend>Le doute est-il levé ?</legend><p class="texte aide" id="r-doute-actuel"></p>
           <label class="choix"><input type="radio" name="r-doute" value="leve"> <span>Oui, il est levé</span></label>
           <label class="choix"><input type="radio" name="r-doute" value="ouvert"> <span>Non, il reste ouvert</span></label>
           <label class="choix"><input type="radio" name="r-doute" value="autre"> <span>Il a changé</span></label>
         </fieldset>
         <div class="champ" id="r-nouveau-bloc"><label for="r-nouveau" id="r-nouveau-titre"></label><textarea id="r-nouveau" rows="2"></textarea></div>
-        <div class="champ"><label for="r-geste">Le prochain geste</label><span class="aide">Laisse vide si le sujet est clos.</span><textarea id="r-geste" rows="2"></textarea></div>
+        <div class="champ"><label for="r-geste">Le prochain geste</label><span class="aide">Laissez vide si le sujet est clos.</span><textarea id="r-geste" rows="2"></textarea></div>
         <div class="actions"><button type="submit" class="principal">Mettre à jour et relire ce qui sort</button><button type="button" id="r-annuler">Annuler</button></div>
       </form>
-      <div class="bloc"><h2>Ce que ta fiche va devenir</h2><p id="r-bilan"></p><div id="r-ecarts"></div></div>
+      <div class="bloc"><h2>Ce que votre fiche va devenir</h2><p id="r-bilan"></p><div id="r-ecarts"></div></div>
     </div>
   </section>
 
   <section id="vue-saisie" aria-labelledby="titre-saisie" hidden>
     <h1 id="titre-saisie" tabindex="-1"></h1>
-    <p class="discret">Écris pour toi, dans quelques jours, sur une autre machine. Une question et un geste suffisent.</p>
+    <p class="discret">Écrivez pour vous, dans quelques jours, sur une autre machine. Une question et un geste suffisent.</p>
     <div class="deux">
       <form id="formulaire" class="bloc" autocomplete="off"></form>
       <div>
@@ -324,10 +324,10 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
     <p id="sortie-manques" class="manques"></p>
     <div class="deux">
       <div>
-        <div class="bloc"><h2>Tes notes, telles qu’elles seront écrites</h2><div id="sortie-champs"></div></div>
+        <div class="bloc"><h2>Vos notes, telles qu’elles seront écrites</h2><div id="sortie-champs"></div></div>
         <div class="bloc"><h2>Masquer un passage</h2>
           <form id="masquer">
-            <label for="passage" class="aide">Sélectionne un passage ci-dessus ou écris-le ici. Il sera masqué partout, y compris dans le message pour l’IA.</label>
+            <label for="passage" class="aide">Sélectionnez un passage ci-dessus ou écrivez-le ici. Il sera masqué partout, y compris dans le message pour l’IA.</label>
             <div class="saisie-rapide"><input type="text" id="passage" autocomplete="off"><button type="submit">Masquer</button></div>
           </form>
           <div id="masques"></div>
@@ -347,9 +347,9 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
             <button type="button" id="annuler-sortie">Annuler</button>
           </div>
         </div>
-        <div class="bloc pret" id="pret" role="status" hidden><h2 tabindex="-1" id="pret-titre">À toi de le transférer</h2>
+        <div class="bloc pret" id="pret" role="status" hidden><h2 tabindex="-1" id="pret-titre">À vous de le transférer</h2>
           <p class="texte" id="pret-nom"></p>
-          <ol><li>Vérifie qu’il est dans tes téléchargements.</li><li>Copie-le sur l’autre machine, avec relais.html la première fois.</li><li>Là-bas, ouvre relais.html puis « Je reprends ».</li></ol>
+          <ol><li>Vérifiez qu’il est dans vos téléchargements.</li><li>Copiez-le sur l’autre machine, avec relais.html la première fois.</li><li>Là-bas, ouvrez relais.html puis « Je reprends ».</li></ol>
         </div>
       </div>
     </div>
@@ -357,10 +357,10 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
 
   <section id="vue-message" aria-labelledby="titre-message" hidden>
     <h1 id="titre-message" tabindex="-1">Demander un avis à Claude ou Codex</h1>
-    <p class="discret">Relais prépare le texte et s’arrête là. Tu le copies et tu le colles toi-même.</p>
+    <p class="discret">Relais prépare le texte et s’arrête là. Vous le copiez et vous le collez vous-même.</p>
     <div class="deux">
       <div class="bloc"><label for="message"><strong>Message préparé</strong></label>
-        <textarea id="message" rows="20" readonly placeholder="Coche au moins un champ rempli."></textarea>
+        <textarea id="message" rows="20" readonly placeholder="Cochez au moins un champ rempli."></textarea>
         <div class="actions"><button type="button" class="principal" id="copier">Copier ce message</button><button type="button" id="selectionner">Tout sélectionner</button></div>
         <p id="copie-etat" role="status"></p>
       </div>
@@ -370,29 +370,29 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
 
   <section id="vue-essai" aria-labelledby="titre-essai" hidden>
     <h1 id="titre-essai" tabindex="-1">Combien de temps pour reprendre ?</h1>
-    <p class="discret">Cible à mesurer : moins de 30 secondes. Fais une pause d’au moins dix minutes entre deux essais.</p>
+    <p class="discret">Cible à mesurer : moins de 30 secondes. Faites une pause d’au moins dix minutes entre deux essais.</p>
     <div class="deux">
       <div>
         <form class="bloc" id="essai-depart">
           <h2>Nouvel essai</h2>
-          <div class="champ"><p>Transfère d’abord le fichier sur cette machine. Le chrono part au clic, puis tu choisis le fichier.</p></div>
+          <div class="champ"><p>Transférez d’abord le fichier sur cette machine. Le chrono part au clic, puis vous choisissez le fichier.</p></div>
           <div class="champ"><label for="trajet">Trajet testé</label><input type="text" id="trajet" autocomplete="off" placeholder="PC fixe vers Mac"></div>
           <button type="submit" class="principal">Démarrer et choisir le fichier</button>
         </form>
         <form class="bloc" id="essai-reponse" hidden>
           <h2 id="essai-temps" tabindex="-1"></h2>
-          <div class="champ"><label for="reformulation">Écris le prochain geste avec tes mots, sans revenir à la fiche</label><textarea id="reformulation" rows="3"></textarea></div>
+          <div class="champ"><label for="reformulation">Écrivez le prochain geste avec vos mots, sans revenir à la fiche</label><textarea id="reformulation" rows="3"></textarea></div>
           <button type="submit" class="principal">Comparer avec la fiche</button>
         </form>
         <form class="bloc" id="essai-bilan" hidden>
           <h2 id="essai-comparer" tabindex="-1">Est-ce le même geste ?</h2>
-          <p class="aide">Ta reformulation</p><p id="cmp-toi" class="texte"></p>
+          <p class="aide">Votre reformulation</p><p id="cmp-toi" class="texte"></p>
           <p class="aide">La fiche</p><p id="cmp-fiche" class="texte"></p>
           <div class="champ" role="radiogroup" aria-label="Est-ce le même geste ?">
             <label class="choix"><input type="radio" name="juste" value="oui" required> Oui</label>
             <label class="choix"><input type="radio" name="juste" value="non"> Non</label>
           </div>
-          <div class="champ"><label for="manque">Quelle information t’a manqué pour reprendre ?</label><textarea id="manque" rows="2"></textarea></div>
+          <div class="champ"><label for="manque">Quelle information vous a manqué pour reprendre ?</label><textarea id="manque" rows="2"></textarea></div>
           <button type="submit" class="principal">Enregistrer l’essai</button>
         </form>
       </div>
@@ -592,7 +592,7 @@ const Moteur = (() => {
     const id = (x) => typeof x === 'string' && /^[0-9a-f]{8}$/.test(x);
     const rang = (x) => Number.isInteger(x) && x >= 1 && x <= MAX_VERSION;
     if (!objet(d) || d.format !== FORMAT) return structure('la signature « relais » est absente');
-    if (d.schema !== SCHEMA) return non('version', `Version de format inconnue. Cette page lit seulement la version ${SCHEMA}. Utilise la même page relais.html sur tes deux machines.`);
+    if (d.schema !== SCHEMA) return non('version', `Version de format inconnue. Cette page lit seulement la version ${SCHEMA}. Utilisez la même page relais.html sur vos deux machines.`);
     let pb = cles(d, ['format', 'schema', 'fil', 'id', 'version', 'parent', 'prepare_le', 'prepare_sur', 'champs', 'reperes']);
     if (pb) return structure(pb);
     if (!id(d.id) || !id(d.fil)) return structure('un identifiant est invalide');
@@ -680,7 +680,7 @@ const Moteur = (() => {
   }
   function age(iso, maintenant) {
     const min = Math.floor((maintenant - Date.parse(iso)) / 60000);
-    if (min < -5) return 'date dans le futur, vérifie l’horloge';
+    if (min < -5) return 'date dans le futur, vérifiez l’horloge';
     if (min < 1) return 'à l’instant';
     if (min < 60) return `il y a ${min} min`;
     if (min < 1440) return `il y a ${Math.floor(min / 60)} h`;
@@ -824,7 +824,7 @@ const Moteur = (() => {
     for (const c of [utiles, []]) {
       try { sessionStorage.setItem(MEMOIRE, JSON.stringify({ ...base, carnet: c })); return; } catch { /* essai suivant */ }
     }
-    if (!memoireSignalee) { memoireSignalee = true; avis('Cet onglet ne peut pas garder de copie de secours. Exporte ta fiche avant de recharger la page.', true); }
+    if (!memoireSignalee) { memoireSignalee = true; avis('Cet onglet ne peut pas garder de copie de secours. Exportez votre fiche avant de recharger la page.', true); }
   }
   function restaurer() {
     try {
@@ -887,7 +887,7 @@ const Moteur = (() => {
     $('en-cours').hidden = !modifie();
     $('en-cours-texte').textContent = `Fiche en cours, pas encore exportée : ${brouillon.champs.question.trim() || brouillon.champs.projet.trim() || 'sans question'}`;
     $('sujets-titre').textContent = !liste.length ? 'Aucun sujet ouvert' : fictif ? 'Exemples fictifs à explorer' : pluriel(liste.length, 'sujet');
-    $('sujets-aide').textContent = !liste.length ? '' : fictif ? 'Ils s’effacent dès que tu ouvres tes propres relais.' : 'Du plus récent au plus ancien, les sujets clos à la fin.';
+    $('sujets-aide').textContent = !liste.length ? '' : fictif ? 'Ils s’effacent dès que vous ouvrez vos propres relais.' : 'Du plus récent au plus ancien, les sujets clos à la fin.';
     $('sujets').replaceChildren(...liste.map((f) => carteSujet(f, neuf)));
   }
   function carteSujet(f, neuf) {
@@ -957,7 +957,7 @@ const Moteur = (() => {
   async function reunir(a, b) {
     const nom = (d) => `Version ${d.version}${d.prepare_sur ? ` de ${d.prepare_sur}` : ''}, ${M.age(d.prepare_le, Date.now())}`;
     const choix = M.choixProposes(a, b), tropDeReperes = new Set([...a.reperes, ...b.reperes]).size > M.MAX_REPERES;
-    const corps = [el('p', { texte: 'Ces deux versions ont évolué chacune de leur côté. Pour chaque différence, choisis ce que tu gardes. Les deux fichiers restent intacts.' })];
+    const corps = [el('p', { texte: 'Ces deux versions ont évolué chacune de leur côté. Pour chaque différence, choisissez ce que vous gardez. Les deux fichiers restent intacts.' })];
     for (const e of M.ecarts(a, b)) {
       const option = (valeur, titre, texte) => el('label', { classe: 'choix' },
         el('input', { type: 'radio', name: `u-${e.cle}`, value: valeur, checked: valeur === choix[e.cle], onchange: () => { choix[e.cle] = valeur; } }),
@@ -966,11 +966,11 @@ const Moteur = (() => {
         ...(e.avant && e.apres && !(e.cle === 'reperes' && tropDeReperes) ? [option('deux', 'Garder les deux, l’un sous l’autre', '')] : [])));
     }
     for (const p of corps.flatMap((n) => [...n.querySelectorAll('input[value=deux] + span p')])) p.remove();
-    if (modifie()) corps.push(el('p', { classe: 'manques', texte: 'Ta fiche en cours n’est pas exportée. Elle sera remplacée et perdue.' }));
+    if (modifie()) corps.push(el('p', { classe: 'manques', texte: 'Votre fiche en cours n’est pas exportée. Elle sera remplacée et perdue.' }));
     if (!await confirmer(`Réunir les deux v${a.version}`, corps, 'Réunir dans ma fiche')) return;
     const r = M.reunir(a, b, choix), base = M.brouillonDepuis(a);
     poser({ ...base, champs: r.champs, reperes: r.reperes.map((texte) => ({ texte, retire: false })) }, a);
-    avis(`Versions réunies. Relis la fiche, puis exporte la version ${a.version + 1}.`);
+    avis(`Versions réunies. Relisez la fiche, puis exportez la version ${a.version + 1}.`);
     montrer('reprise');
   }
 
@@ -978,7 +978,7 @@ const Moteur = (() => {
   function provenance() {
     if (!reference) return modifie() ? 'Pas encore exportée.' : '';
     const ou = reference.prepare_sur ? ` sur ${reference.prepare_sur}` : '';
-    const suite = nouveautes().length ? ' Modifiée depuis, pas encore exportée.' : modifie() ? ' Une partie de ta saisie n’est dans aucun JSON exporté.' : '';
+    const suite = nouveautes().length ? ' Modifiée depuis, pas encore exportée.' : modifie() ? ' Une partie de votre saisie n’est dans aucun JSON exporté.' : '';
     const nom = carnet.get(reference.id)?.nom;
     return `Version ${reference.version}, ${M.age(reference.prepare_le, Date.now())}${ou}.${nom ? ` Fichier : ${nom}.` : ''}${suite}`;
   }
@@ -993,7 +993,7 @@ const Moteur = (() => {
     grand('lu-question', c.question, 'Aucune question notée.');
     grand('lu-fait', c.fait, 'Aucun fait vérifié noté.');
     grand('lu-doute', c.doute, 'Aucun doute noté. Cela ne prouve pas qu’il n’y en ait pas.');
-    grand('lu-action', c.action, { clos: 'Sujet clos.', vide: 'Ouvre un relais ou note où tu en es.' }[e] || 'Aucun geste noté.');
+    grand('lu-action', c.action, { clos: 'Sujet clos.', vide: 'Ouvrez un relais ou notez où vous en êtes.' }[e] || 'Aucun geste noté.');
     $('p-verifie').classList.toggle('leve', !c.doute.trim());
     $('lu-resultat').textContent = c.resultat;
     $('lu-resultat-bloc').hidden = !c.resultat.trim();
@@ -1011,7 +1011,7 @@ const Moteur = (() => {
     $('histoire').hidden = !f;
     $('situation').hidden = !lien || lien.type === 'courante';
     if (lien?.type === 'ancienne') {
-      $('situation-texte').textContent = `Tu lis la version ${reference.version}. La version ${lien.autre.version} est plus récente.`;
+      $('situation-texte').textContent = `Vous lisez la version ${reference.version}. La version ${lien.autre.version} est plus récente.`;
       $('situation-agir').textContent = `Passer à la version ${lien.autre.version}`; $('situation-agir').onclick = () => reprendre(lien.autre);
     } else if (lien?.type === 'parallele') {
       const n = M.ecarts(reference, lien.autre).length;
@@ -1056,7 +1056,7 @@ const Moteur = (() => {
     $('r-nouveau-titre').textContent = aDoute ? 'Le nouveau doute' : 'Un nouveau doute, s’il y en a un';
     const apres = champsApres(), pret = retour.constat.trim() && (!aDoute || retour.doute);
     $('r-bilan').textContent = !pret ? 'Réponds à gauche : l’avant et l’après s’affichent ici.'
-      : { clos: 'Sujet clos : plus de doute, plus de geste.', ouvert: apres.doute.trim() ? 'Un doute reste ouvert : ne conclus pas encore.' : 'Plus de doute noté : il reste un geste à faire.',
+      : { clos: 'Sujet clos : plus de doute, plus de geste.', ouvert: apres.doute.trim() ? 'Un doute reste ouvert : ne concluez pas encore.' : 'Plus de doute noté : il reste un geste à faire.',
         'sans-geste': 'Un doute reste ouvert, sans geste pour le lever. Notes-en un.' }[M.etat(apres)];
     $('r-ecarts').replaceChildren(...(retourCommence() || retour.doute ? lignesEcarts(M.ecarts(M.contenu(brouillon), { ...M.contenu(brouillon), champs: apres })) : []));
   }
@@ -1065,10 +1065,10 @@ const Moteur = (() => {
   const AIDES = {
     projet: ['Projet', 'input', '', 'Rapport des ventes'],
     question: ['Quelle question je traitais ?', 'textarea', '', 'Pourquoi le total de mars diffère-t-il ?'],
-    fait: ['Dernier fait vérifié', 'textarea', 'Seulement ce que tu as constaté.', 'Les deux rapports lisent la même table.'],
+    fait: ['Dernier fait vérifié', 'textarea', 'Seulement ce que vous avez constaté.', 'Les deux rapports lisent la même table.'],
     doute: ['Ce dont je doute encore', 'textarea', 'Une supposition a sa place ici, pas dans le fait vérifié.', 'Les ventes du 31 sont peut-être exclues.'],
     action: ['Prochaine action', 'textarea', 'Un geste concret, faisable en arrivant.', 'Compter les ventes du 31 mars.'],
-    resultat: ['Dernier résultat noté', 'textarea', 'Pour en ajouter un nouveau, passe par « Reprendre ».', ''],
+    resultat: ['Dernier résultat noté', 'textarea', 'Pour en ajouter un nouveau, passez par « Reprendre ».', ''],
   };
   function manques() {
     const c = brouillon.champs;
@@ -1098,21 +1098,21 @@ const Moteur = (() => {
       el('div', { classe: 'champ', role: 'group', 'aria-labelledby': 'reperes-titre' },
         el('span', { classe: 'etiquette', id: 'reperes-titre', texte: 'Repères, trois au maximum' }),
         el('span', { classe: 'aide', texte: 'Un nom de fichier, une page, une référence de test. Relais n’ouvre rien.' }), ...reperes),
-      champ('s-machine', 'Nom de cette machine', 'Facultatif. Écrit dans les versions que tu crées ici.', machine),
+      champ('s-machine', 'Nom de cette machine', 'Facultatif. Écrit dans les versions que vous créez ici.', machine),
       el('div', { classe: 'actions' }, el('button', { type: 'submit', classe: 'principal', texte: 'Voir ce qui va sortir' }), bouton('Relire la fiche', () => montrer('reprise'))));
   }
   function rendreSaisie() { $('titre-saisie').textContent = reference ? 'Modifier la fiche' : 'Je m’arrête ici'; rendreEcarts(); }
   function rendreEcarts() {
     const m = manques();
     if (!reference) {
-      $('ecarts-titre').textContent = 'Seras-tu capable de reprendre ?';
+      $('ecarts-titre').textContent = 'Serez-vous capable de reprendre ?';
       $('ecarts').replaceChildren(el('p', m.length ? { classe: 'manques', texte: `Il manque ${m.join(' et ')}.` } : { texte: 'Oui : la question et le geste sont notés.' }),
-        ...(brouillon.champs.doute.trim() ? [] : [el('p', { classe: 'aide', texte: 'Si tu hésites sur un point, note-le comme un doute. C’est ce qui s’oublie le plus vite.' })]));
+        ...(brouillon.champs.doute.trim() ? [] : [el('p', { classe: 'aide', texte: 'Si vous hésitez sur un point, notez-le comme un doute. C’est ce qui s’oublie le plus vite.' })]));
       return;
     }
     $('ecarts-titre').textContent = `Ce qui change depuis la version ${reference.version}`;
     const liste = nouveautes();
-    $('ecarts').replaceChildren(...(liste.length ? lignesEcarts(liste) : [el('p', { classe: 'discret', texte: 'Rien pour l’instant. Modifie un champ pour voir l’avant et l’après.' })]));
+    $('ecarts').replaceChildren(...(liste.length ? lignesEcarts(liste) : [el('p', { classe: 'discret', texte: 'Rien pour l’instant. Modifiez un champ pour voir l’avant et l’après.' })]));
   }
 
   /* ---------- Export ---------- */
@@ -1125,7 +1125,7 @@ const Moteur = (() => {
       ? `Aucun changement depuis la version ${doc.version} : le fichier sera identique.`
       : `Version ${doc.version}${doc.parent ? `, suite de la version ${doc.parent.version}. L’ancien fichier n’est pas modifié.` : ', première de ce sujet.'}`;
     const m = manques();
-    $('sortie-manques').textContent = !refus && m.length ? `Il manque ${m.join(' et ')}. Tu peux exporter quand même.` : '';
+    $('sortie-manques').textContent = !refus && m.length ? `Il manque ${m.join(' et ')}. Vous pouvez exporter quand même.` : '';
 
     const ligne = (nom, contenu, b) => el('div', { classe: b ? 'ligne rang' : 'ligne' }, el('div', {}, el('span', { classe: 'aide', texte: nom }), contenu), ...(b ? [b] : []));
     const texte = (t) => el('p', { classe: t ? 'texte' : 'discret' }, ...(t ? avecMasques(t) : ['(vide)']));
@@ -1188,14 +1188,14 @@ const Moteur = (() => {
     const n = M.compterInvisibles([...Object.values(s.champs), ...s.reperes].join(''));
     $('message-notes').textContent = [
       s.masques.length + s.retires.length ? 'Les masquages choisis dans « Exporter » s’appliquent ici.' : '',
-      n ? `${pluriel(n, 'caractère')} invisible${n > 1 ? 's' : ''} retiré${n > 1 ? 's' : ''} : le message ne contient que ce que tu vois.` : '',
+      n ? `${pluriel(n, 'caractère')} invisible${n > 1 ? 's' : ''} retiré${n > 1 ? 's' : ''} : le message ne contient que ce que vous voyez.` : '',
     ].filter(Boolean).join(' ');
     composer();
   }
   function selectionnerMessage() { $('message').focus(); $('message').select(); }
   async function copier() {
     try { await navigator.clipboard.writeText($('message').value); $('copie-etat').textContent = 'Message copié.'; }
-    catch { selectionnerMessage(); $('copie-etat').textContent = 'Copie automatique indisponible. Le texte est sélectionné : fais Ctrl+C, ou Cmd+C sur Mac.'; }
+    catch { selectionnerMessage(); $('copie-etat').textContent = 'Copie automatique indisponible. Le texte est sélectionné : faites Ctrl+C, ou Cmd+C sur Mac.'; }
   }
 
   /* ---------- Ouverture de fichiers ---------- */
@@ -1207,7 +1207,7 @@ const Moteur = (() => {
   async function importer(fichiers) {
     fichiers = [...fichiers];
     if (!fichiers.length || $('dialogue').open) return false;
-    const intacte = 'Ta saisie n’a pas été touchée.';
+    const intacte = 'Votre saisie n’a pas été touchée.';
     if (fichiers.length > MAX_FICHIERS) { avis(`${fichiers.length} fichiers choisis, ${MAX_FICHIERS} au maximum à la fois. ${intacte}`, true); return false; }
     const recus = [], refus = [];
     for (const f of fichiers) {
@@ -1236,21 +1236,21 @@ const Moteur = (() => {
   async function reprendre(doc) {
     if (modifie()) {
       const liste = M.ecarts(M.contenu(brouillon), doc);
-      const corps = [el('p', { texte: 'Ta fiche en cours n’est pas exportée. Elle sera remplacée et perdue.' }),
-        el('p', { classe: 'aide', texte: 'À gauche, ta fiche en cours. À droite, le relais que tu ouvres.' }), ...lignesEcarts(liste)];
-      if (!await confirmer('Remplacer ta fiche en cours ?', corps, 'Remplacer')) { montrer('accueil'); avis('Ta fiche en cours est conservée. Le relais ouvert reste dans tes sujets.'); return false; }
+      const corps = [el('p', { texte: 'Votre fiche en cours n’est pas exportée. Elle sera remplacée et perdue.' }),
+        el('p', { classe: 'aide', texte: 'À gauche, votre fiche en cours. À droite, le relais que vous ouvrez.' }), ...lignesEcarts(liste)];
+      if (!await confirmer('Remplacer votre fiche en cours ?', corps, 'Remplacer')) { montrer('accueil'); avis('Votre fiche en cours est conservée. Le relais ouvert reste dans vos sujets.'); return false; }
     }
     poser(M.brouillonDepuis(doc), doc); avis(''); montrer('reprise');
     return true;
   }
   async function nouveauSujet() {
-    if (modifie() && !await confirmer('Commencer un nouveau sujet ?', [el('p', { texte: 'Ta fiche en cours n’est pas exportée. Elle sera effacée. Tes fichiers ne changent pas.' })], 'Effacer et commencer')) return;
+    if (modifie() && !await confirmer('Commencer un nouveau sujet ?', [el('p', { texte: 'Votre fiche en cours n’est pas exportée. Elle sera effacée. Vos fichiers ne changent pas.' })], 'Effacer et commencer')) return;
     poser(M.brouillonVide(), null); avis(''); montrer('saisie', 's-projet');
   }
   function chargerExemples() { carnet = new Map(M.exemples(Date.now()).map((doc) => [doc.id, { doc, nom: 'exemple intégré à la page', exemple: true }])); }
   async function toutEffacer() {
     if ((modifie() || essais.length || [...carnet.values()].some((x) => !x.exemple))
-      && !await confirmer('Tout remettre à zéro ?', [el('p', { texte: 'La fiche en cours, la liste des sujets et les essais de cet onglet seront effacés. Tes fichiers ne changent pas.' })], 'Tout effacer')) return;
+      && !await confirmer('Tout remettre à zéro ?', [el('p', { texte: 'La fiche en cours, la liste des sujets et les essais de cet onglet seront effacés. Vos fichiers ne changent pas.' })], 'Tout effacer')) return;
     brouillon = M.brouillonVide(); essais = []; sujetOuvert = versionVue = null; arreterChrono(); chargerExemples();
     coches.champs = M.CHAMPS.map((c) => c.cle); coches.reperes = true;
     poser(M.brouillonVide(), null); clearTimeout(minuterie);
@@ -1262,7 +1262,7 @@ const Moteur = (() => {
   function etapeEssai(nom) { for (const e of ['depart', 'reponse', 'bilan']) $(`essai-${e}`).hidden = e !== nom; }
   function arreterChrono() { chrono = null; $('chrono').hidden = true; etapeEssai('depart'); }
   function rendreEssai() {
-    if (!essais.length) { $('essais').replaceChildren(el('p', { classe: 'discret', texte: 'Aucun essai. Relais n’affiche que ce que tu mesures.' })); return; }
+    if (!essais.length) { $('essais').replaceChildren(el('p', { classe: 'discret', texte: 'Aucun essai. Relais n’affiche que ce que vous mesurez.' })); return; }
     const cellule = (t) => t.replace(/\s+/g, ' ').replace(/\|/g, '/');
     const releve = el('textarea', { rows: 4, readonly: true, id: 'releve' });
     releve.value = essais.map((e) => `| ${[e.date, cellule(e.trajet), '', e.affiche, e.juste, cellule(e.manque)].join(' | ')} |`).join('\n');
@@ -1356,7 +1356,7 @@ const Moteur = (() => {
   if (!carnet.size) chargerExemples();
   remplirFormulaire();
   montrer('accueil');
-  if (retrouve && modifie()) avis('Ta fiche a été retrouvée après un rechargement. Elle disparaîtra à la fermeture de l’onglet : exporte-la.');
+  if (retrouve && modifie()) avis('Votre fiche a été retrouvée après un rechargement. Elle disparaîtra à la fermeture de l’onglet : exportez-la.');
 })();
 </script>
 </body>

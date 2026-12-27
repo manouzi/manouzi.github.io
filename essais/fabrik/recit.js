@@ -90,10 +90,10 @@
   function prochaine(etat, a) {
     const { projet: p, plan, faits } = etat;
     if (!M.postesActifs(p).length) return { texte: "Rends les trois postes disponibles pour recommencer.", action: "postes", libelle: "Tout rendre disponible" };
-    if (a.fin === null) return { texte: "Glisse " + liste(sansPoste(p, plan)) + " sur une piste disponible.", action: "chercher", libelle: "Laisser Fabrik placer" };
+    if (a.fin === null) return { texte: "Glissez " + liste(sansPoste(p, plan)) + " sur une piste disponible.", action: "chercher", libelle: "Laisser Fabrik placer" };
     if (a.finReference === null) return { texte: "Rends PC 1 disponible pour savoir si répartir fait gagner du temps.", action: "postes", libelle: "Tout rendre disponible" };
     const seuil = a.seuil.type === "seuil" ? a.seuil.T : null;
-    if (!faits.reparti) return { texte: "Glisse B sur la piste du Mac : peux-tu battre PC 1 ?", action: "essai", libelle: "Montrer une répartition" };
+    if (!faits.reparti) return { texte: "Glissez B sur la piste du Mac : pouvez-vous battre PC 1 ?", action: "essai", libelle: "Montrer une répartition" };
     if (!faits.T && seuil !== null && a.gain > 0) return { texte: "Allonge les transferts : à partir de quand ce plan perd-il ?", action: "depasser", libelle: "Dépasser le seuil", T: Math.ceil(seuil * 1.4) };
     if (!faits.cherche) return { texte: a.gain > 0 ? "Ce plan gagne. En existe-t-il un meilleur ?" : "Ce plan ne gagne pas. Un autre gagne-t-il encore ?", action: "chercher", libelle: "Chercher le plus rapide" };
     if (!sure(a)) {
@@ -103,12 +103,12 @@
     if (a.conclusion === "indecis") {
       const m = plusLourde(a);
       if (m) return { texte: m.essais.length > 1
-        ? "Trouve pourquoi " + nommerEntree(m) + " varie autant. Sinon, garde PC 1 seul : ce gain n’est pas sûr."
+        ? "Trouvez pourquoi " + nommerEntree(m) + " varie autant. Sinon, gardez PC 1 seul : ce gain n’est pas sûr."
         : "Chronomètre " + nommerEntree(m) + " plusieurs fois et saisis tous les essais, séparés par un point-virgule.", action: "mesurer", libelle: "Aller à cette durée", cle: m.cle };
     }
     if (!faits.marge && a.resistance.type === "resiste") return { texte: "Ces durées sont supposées. Et si elles étaient fausses de 20 % ?", action: "douter", libelle: "Appliquer ± 20 %" };
-    if (!etat.figees[0]) return { texte: "Fige cette expérience, puis change une hypothèse pour comparer.", action: "figer", libelle: "Figer l’expérience" };
-    return { texte: "Garde une trace : la note se lit dans Obsidian et se rouvre ici.", action: "exporter", libelle: "Exporter la note" };
+    if (!etat.figees[0]) return { texte: "Figez cette expérience, puis changez une hypothèse pour comparer.", action: "figer", libelle: "Figer l’expérience" };
+    return { texte: "Gardez une trace : la note se lit dans Obsidian et se rouvre ici.", action: "exporter", libelle: "Exporter la note" };
   }
 
   /* ---------- Explications ---------- */

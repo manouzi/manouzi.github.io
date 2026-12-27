@@ -49,7 +49,7 @@ export async function appeler(chemin, corps) {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps),
     });
   } catch {
-    throw new Error("Le serveur local ne répond plus. Relance la commande de démonstration, puis recharge la page.");
+    throw new Error("Le serveur local ne répond plus. Relancez la commande de démonstration, puis rechargez la page.");
   }
   const donnees = await reponse.json();
   if (!reponse.ok) throw new Error(donnees.erreur);

@@ -26,9 +26,9 @@ export function constat() {
   if (s && decision) return "Décision enregistrée. Transmets le dossier"
     + (plan.inconnues.length ? `, puis lève ${plan.inconnues.length > 1 ? "les inconnues" : "l'inconnue"} : ${plan.inconnues.map((i) => i.nom).join(", ")}.` : ".");
   if (!s) {
-    if (!E.selection) return "Choisis une colonne dans la carte pour voir quels indicateurs en dépendent.";
+    if (!E.selection) return "Choisissez une colonne dans la carte pour voir quels indicateurs en dépendent.";
     const effets = Object.entries(E.selection.effets_aval);
-    if (!effets.length) return `D'où vient « ${E.selection.noeud} » ? Suis la chaîne ci-dessous, puis essaie un renommage.`;
+    if (!effets.length) return `D'où vient « ${E.selection.noeud} » ? Suivez la chaîne ci-dessous, puis essayez un renommage.`;
     const relies = effets.filter(([, e]) => Object.values(e).includes("oui")).length;
     const inconnus = effets.filter(([, e]) => Object.values(e).every((x) => x === "inconnu")).length;
     return `${E.selection.noeud} : ${relies ? pluriel(relies, "indicateur en dépend", "indicateurs en dépendent") : "aucun lien certain avec un indicateur"}`
@@ -43,9 +43,9 @@ export function constat() {
       + (muets ? ` Attention : ${muets} sans aucun message d'erreur.` : "")
       + (aFaire ? ` ${pluriel(aFaire, "vue est à corriger", "vues sont à corriger")}.` : "");
   }
-  if (plan.verdict === "a_corriger") return "La copie répond, mais le changement complet échoue encore. Regarde l'étape Décider.";
+  if (plan.verdict === "a_corriger") return "La copie répond, mais le changement complet échoue encore. Regardez l'étape Décider.";
   const n = plan.inconnues.length;
-  return `La copie redonne les chiffres de départ. ${n ? `Reste ${pluriel(n, "inconnue")} à traiter avant de décider.` : "Tu peux décider."}`;
+  return `La copie redonne les chiffres de départ. ${n ? `Reste ${pluriel(n, "inconnue")} à traiter avant de décider.` : "Vous pouvez décider."}`;
 }
 
 /* --- 1. Suivre le chiffre ------------------------------------------------------------------ */
@@ -99,7 +99,7 @@ function maillon(id, i, agir) {
 }
 export function etapeSuivre({ agir, rafraichir, essayer }) {
   const s = E.selection;
-  if (!s) return el("div", { class: "vide" }, el("p", {}, "La carte montre tous les liens. Choisis une colonne à gauche pour suivre son effet, ou un indicateur à droite pour remonter à son calcul."),
+  if (!s) return el("div", { class: "vide" }, el("p", {}, "La carte montre tous les liens. Choisissez une colonne à gauche pour suivre son effet, ou un indicateur à droite pour remonter à son calcul."),
     E.etat.suggestion && bouton(`Partir de ${E.etat.suggestion.colonne}`, "exemple", () => essayer.choisir(E.etat.suggestion.colonne), { class: "principal" }));
   const n = noeud(s.noeud), chemins = E.face ? cheminsLus() : [];
   const gauche = [];
@@ -150,7 +150,7 @@ export function etapeEssayer({ agir, aller, essayer }) {
   const s = E.etat.simulation;
   const donnees = blocDonnees(agir);
   if (!s) return el("div", {}, el("div", { class: "vide" },
-    el("p", {}, "L'essai se fait dans une copie. Prism y renomme la colonne, laisse les vues telles quelles, puis interroge chacune. Tes fichiers ne changent pas."),
+    el("p", {}, "L'essai se fait dans une copie. Prism y renomme la colonne, laisse les vues telles quelles, puis interroge chacune. Vos fichiers ne changent pas."),
     bouton("Essayer ce renommage", "essai", essayer.lancer, { class: "principal" })), donnees);
   const aCorriger = s.reparations.filter((r) => !r.faite);
   const vuesCreees = s.objets.filter((o) => o.creation_ok).length, muettes = s.objets.filter((o) => o.genre === "vue" && o.creation_ok && o.erreur).length;
@@ -195,17 +195,17 @@ function blocDonnees(agir) {
 /* --- 3. Décider ------------------------------------------------------------------------------------ */
 
 const VERDICTS = {
-  pret: "Tu peux renommer. Aucune inconnue dans les fichiers du projet.",
-  sous_reserve: "Tu peux renommer, mais l'ancien nom est peut-être encore lu ailleurs.",
+  pret: "Vous pouvez renommer. Aucune inconnue dans les fichiers du projet.",
+  sous_reserve: "Vous pouvez renommer, mais l'ancien nom est peut-être encore lu ailleurs.",
   a_corriger: "Pas encore : au moins un objet reste à corriger à la main.",
 };
 const POUR = {
   directe: "Simple et définitif. Tout consommateur oublié tombe en erreur le jour même.",
-  transition: "L'ancien nom devient une copie en lecture seule. Tu la retires quand tout le monde a suivi.",
+  transition: "L'ancien nom devient une copie en lecture seule. Vous la retirez quand tout le monde a suivi.",
 };
 export function etapeDecider({ agir, aller, essayer, rafraichir }) {
   const { plan, decision, simulation: s } = E.etat;
-  if (!plan) return el("div", { class: "vide" }, el("p", {}, "La décision s'appuie sur un essai. Lance-le d'abord."), bouton("Essayer ce renommage", "essai", essayer.lancer, { class: "principal" }));
+  if (!plan) return el("div", { class: "vide" }, el("p", {}, "La décision s'appuie sur un essai. Lancez-le d'abord."), bouton("Essayer ce renommage", "essai", essayer.lancer, { class: "principal" }));
   const choix = E.strategie ?? decision?.strategie ?? plan.conseil ?? "directe";
   const essai = plan.essais.find((e) => e.strategie === choix);
   const fait = (ok, oui, non) => el("li", { class: ok ? "bon" : "mauvais" }, `${ok ? "✓" : "✕"} ${ok ? oui : non}`);
@@ -225,12 +225,12 @@ export function etapeDecider({ agir, aller, essayer, rafraichir }) {
   const enregistree = decision?.strategie === choix && decision.motif === motif.value.trim();
   const attente = s.reparations.filter((r) => !r.faite).length;
   return el("div", {}, el("h2", { class: "verdict" }, VERDICTS[plan.verdict]),
-    attente > 0 && el("p", { class: "aide" }, `Le plan ci-dessous inclut déjà ${pluriel(attente, "correction", "corrections")} que tu n'as pas encore essayée${attente > 1 ? "s" : ""} à l'étape 2. `, bouton("Y revenir", "vers-essai", () => aller("essayer"), { class: "lien" })),
+    attente > 0 && el("p", { class: "aide" }, `Le plan ci-dessous inclut déjà ${pluriel(attente, "correction", "corrections")} que vous n'avez pas encore essayée${attente > 1 ? "s" : ""} à l'étape 2. `, bouton("Y revenir", "vers-essai", () => aller("essayer"), { class: "lien" })),
     plan.inconnues.length > 0 && el("ul", { class: "inconnues" }, plan.inconnues.map((i) => el("li", {}, el("strong", {}, i.nom), ` : ${i.texte}`, i.responsable && el("span", { class: "qui" }, ` À demander à : ${i.responsable}.`)))),
     el("fieldset", { class: "strategies" }, el("legend", {}, "Comment déployer ? Les deux scripts ont été exécutés en entier dans une base jetable."), plan.essais.map(carte)),
     el("div", { class: "deux" },
       el("form", { onsubmit: (e) => { e.preventDefault(); delete E.brouillons.decision; agir({ action: "decider", strategie: choix, motif: motif.value }, "Décision enregistrée dans le rapport."); } },
-        el("label", { for: "motif" }, el("h3", {}, "Ta décision, en une phrase")), motif,
+        el("label", { for: "motif" }, el("h3", {}, "Votre décision, en une phrase")), motif,
         el("div", { class: "actions" }, el("button", { type: "submit", class: enregistree ? "" : "principal", "data-cle": "retenir" }, enregistree ? "✓ Décision enregistrée" : `Retenir : ${essai.titre.toLowerCase()}`),
           bouton("Télécharger le dossier", "dossier", () => essayer.tenter(() => telecharger("/api/dossier?jeton=" + E.etat.jeton, "dossier-renommage.zip")), { class: enregistree ? "principal" : "" })),
         el("p", { class: "aide" }, plan.conseil ? "Le dossier contient le rapport, les scripts essayés et les vues corrigées." : "Le dossier ne contient que le rapport : aucun script n'est livré tant qu'un objet reste à corriger.")),

@@ -54,7 +54,7 @@ function proposer(colonne) {
 }
 const lancer = () => tenter(async () => {
   const colonne = $("colonne").value, nouveau = $("nouveau").value.trim();
-  if (!nouveau) { $("nouveau").focus(); throw new Error("Indique d'abord le nouveau nom de la colonne."); }
+  if (!nouveau) { $("nouveau").focus(); throw new Error("Indiquez d'abord le nouveau nom de la colonne."); }
   E.etat = await envoyer({ action: "simuler", colonne, nouveau });
   Object.assign(E, { etape: "essayer", strategie: null, script: 0, animer: true });
   delete E.brouillons.decision;
@@ -91,7 +91,7 @@ function afficher() {
   boutonsQuestion();
   $("constat").textContent = constat();
   $("alertes").hidden = !etat.alertes.length;
-  $("alertes").replaceChildren(...etat.alertes.map((a, i) => el("li", {}, a.texte, " ", a.abandon && bouton("Abandonner", "alerte:" + i, () => agir(a.abandon, "C'est retiré de ton exercice."), { class: "lien" }))));
+  $("alertes").replaceChildren(...etat.alertes.map((a, i) => el("li", {}, a.texte, " ", a.abandon && bouton("Abandonner", "alerte:" + i, () => agir(a.abandon, "C'est retiré de votre exercice."), { class: "lien" }))));
   $("zero").textContent = etat.annulable ? "Annuler la remise à zéro" : "Remettre à zéro";
   dessinerCarte(choisir);
   dessinerPanneau({ agir, aller, rafraichir: afficher, essayer: { lancer, choisir, tenter } });
@@ -104,7 +104,7 @@ async function charger(id) {
   try { E.etat = await lire("/api/etat"); }
   catch (e) {  // un fichier illisible : on l'explique, et « Relire » suffit après correction
     document.body.classList.add("bloque");
-    $("constat").textContent = "Prism ne peut pas lire le projet. Corrige le fichier, puis relis.";
+    $("constat").textContent = "Prism ne peut pas lire le projet. Corrigez le fichier, puis relisez.";
     throw e;
   }
   await selectionner(id, true);
@@ -143,7 +143,7 @@ $("zero").addEventListener("click", () => tenter(async () => {
   afficher();
   if (!E.etat.simulation && colonne) proposer(colonne);
   boutonsQuestion();
-  dire(reprise ? "Ton travail est de retour." : "Exercice remis à zéro. Les fichiers du projet n'ont pas été modifiés.");
+  dire(reprise ? "Votre travail est de retour." : "Exercice remis à zéro. Les fichiers du projet n'ont pas été modifiés.");
 }));
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && E.selection && !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) { choisir(null); return; }
@@ -168,5 +168,5 @@ tenter(async () => {
   afficher();
   if (!E.etat.simulation && estTable(noeud(colonne)?.objet)) proposer(colonne);
   boutonsQuestion();
-  if (E.etat.simulation) dire("Tu reprends l'essai de ta dernière séance.");
+  if (E.etat.simulation) dire("Vous reprenez l'essai de votre dernière séance.");
 });

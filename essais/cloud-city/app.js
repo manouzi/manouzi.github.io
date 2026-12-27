@@ -81,7 +81,7 @@ const actions = {
     $("verdict").focus({ preventScroll: true });
   }),
   importer: (fichier, jour, tailleMax) => agir(async () => {
-    if (fichier.size > tailleMax) throw new Error("Ce fichier dépasse 5 Mo. Utilise la commande « executer » pour les gros lots.");
+    if (fichier.size > tailleMax) throw new Error("Ce fichier dépasse 5 Mo. Utilisez la commande « executer » pour les gros lots.");
     const url = await new Promise((ok, ko) => {
       const lecteur = new FileReader();
       lecteur.onload = () => ok(lecteur.result);
@@ -95,7 +95,7 @@ const actions = {
     try {
       await navigator.clipboard.writeText(vue.note.texte);
     } catch {
-      throw new Error("La copie a été refusée par le navigateur. Sélectionne le texte à la main.");
+      throw new Error("La copie a été refusée par le navigateur. Sélectionnez le texte à la main.");
     }
     ecran.copie = true;
     $("annonce").textContent = "Texte copié";
@@ -141,12 +141,12 @@ function suite() {
   }
   if (t.tentative_id !== vue.derniere) return [bouton("Revenir à la situation actuelle", "suite", () => actions.regarder(vue.derniere), { classe: "principal" })];
   if (t.etat_technique !== "terminee") {
-    return [el("p", {}, "Le fichier reçu est intact. Tu peux relancer sans risque de doublon."),
+    return [el("p", {}, "Le fichier reçu est intact. Vous pouvez relancer sans risque de doublon."),
       t.version ? bouton("Relancer ce lot", "suite", () => actions.executer({ relancer: t.tentative_id }), { classe: "principal" }) : null];
   }
   const recul = t.motifs.length && t.motifs.every((m) => ["contenu_remplace", "version_depassee"].includes(m.code));
   return [
-    recul ? el("p", {}, "Rien à faire si ce renvoi est une erreur. S'il est voulu, ", bouton("examine ce que tu perdrais", "examiner", () => { $("t-pont").scrollIntoView({ block: "start" }); $("motif")?.focus({ preventScroll: true }); }, { classe: "lien" }), ".") : null,
+    recul ? el("p", {}, "Rien à faire si ce renvoi est une erreur. S'il est voulu, ", bouton("examinez ce que vous perdriez", "examiner", () => { $("t-pont").scrollIntoView({ block: "start" }); $("motif")?.focus({ preventScroll: true }); }, { classe: "lien" }), ".") : null,
     note ? el("div", { classe: "note" }, el("h3", {}, note.destinataire), el("p", { classe: "note-texte" }, note.texte),
       bouton(ecran.copie ? "Copié" : "Copier ce message", "copier", actions.copier, { classe: "principal" })) : null,
   ];
@@ -171,9 +171,9 @@ function afficherVerdict() {
 function afficherSituations() {
   const suivante = vue.exercices.find((x) => !x.fait);
   $("situations").replaceChildren(
-    el("div", { classe: "suivante" }, !vue.tentative ? el("p", {}, "Dix cas à essayer dans l'ordre que tu veux. Le premier est proposé plus haut.") : suivante
+    el("div", { classe: "suivante" }, !vue.tentative ? el("p", {}, "Dix cas à essayer dans l'ordre que vous voulez. Le premier est proposé plus haut.") : suivante
       ? [el("p", {}, el("b", {}, `${suivante.titre}. `), suivante.question), bouton(suivante.action, "suivante", () => actions.executer({ exercice: suivante.id }))]
-      : el("p", {}, "Tu as tout exploré. Change une ligne plus bas et prédis la réponse avant de contrôler.")),
+      : el("p", {}, "Vous avez tout exploré. Changez une ligne plus bas et prédisez la réponse avant de contrôler.")),
     el("ol", { classe: "puces" }, vue.exercices.map((x) => el("li", {},
       bouton([x.titre, x.fait ? el("span", { classe: "invisible" }, ", déjà vu") : null], `ex-${x.id}`, () => actions.executer({ exercice: x.id }), { classe: `puce${x.fait ? " fait" : ""}${x === suivante ? " prochaine" : ""}`, title: x.question })))));
 }
@@ -190,7 +190,7 @@ function afficherJournal() {
     : el("p", { classe: "vide" }, "Chaque essai laissera une ligne ici, même s'il échoue."));
   const effacer = () => agir(async () => { await recevoir(await appeler("/api/reinitialiser", {})); $("verdict").scrollIntoView({ block: "start" }); });
   $("remise").replaceChildren(...(!journal.length ? [] : ecran.confirmer
-    ? [el("p", {}, "Repartir d'un exercice vide ? Tu pourras annuler tant que tu n'auras rien relancé."),
+    ? [el("p", {}, "Repartir d'un exercice vide ? Vous pourrez annuler tant que vous n'aurez rien relancé."),
       bouton("Remettre à zéro", "remise-oui", effacer), bouton("Garder", "remise", () => { ecran.confirmer = false; afficher(); })]
     : [bouton("Remettre l'exercice à zéro", "remise", () => { ecran.confirmer = true; afficher(); })]));
 }

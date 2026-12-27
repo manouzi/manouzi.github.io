@@ -57,7 +57,7 @@ export async function appeler(chemin, corps) {
   try {
     reponse = await fetch(chemin, corps && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
   } catch {
-    throw new Error("Le serveur local ne répond plus. Relance-le dans le terminal, puis recharge la page. Tes réponses en cours sont conservées dans ce navigateur.");
+    throw new Error("Le serveur local ne répond plus. Relancez-le dans le terminal, puis rechargez la page. Vos réponses en cours sont conservées dans ce navigateur.");
   }
   const contenu = (reponse.headers.get("Content-Type") ?? "").includes("json") ? await reponse.json() : await reponse.text();
   if (!reponse.ok) throw new Error(contenu.erreur ?? "Réponse inattendue du serveur.");

@@ -72,7 +72,7 @@
     }
     etat = lu.etat;
     const quand = le && !Number.isNaN(le.getTime()) ? " du " + le.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
-    annoncerReprise("Reprise de ton travail" + quand + ".");
+    annoncerReprise("Reprise de votre travail" + quand + ".");
   }
 
   window.addEventListener("storage", (e) => {
@@ -592,7 +592,7 @@
     if (avant && M.TACHES.every((t) => p.actives[avant[t]]) && !pareil(avant)) {
       const f = M.simuler(P.hypotheses(p), avant).fin;
       const solidite = R.direSolidite({ plan: avant, gains: D.gains(p, avant), resistance: D.resistance(p, avant) });
-      contenu.push(el("p", {}, "Ton plan avant la recherche (" + R.nommerPlan(avant) + ") finit à " + R.s(f) + (f > r.fin ? ", " + R.s(M.net(f - r.fin)) + " plus tard" : ", au même moment") + ", et " + solidite + ". ",
+      contenu.push(el("p", {}, "Votre plan avant la recherche (" + R.nommerPlan(avant) + ") finit à " + R.s(f) + (f > r.fin ? ", " + R.s(M.net(f - r.fin)) + " plus tard" : ", au même moment") + ", et " + solidite + ". ",
         el("button", { type: "button", className: "petit", onclick: () => placerDepuisListe(avant) }, "Y revenir")));
     }
     const ouvert = zone.querySelector("details")?.open ?? false;

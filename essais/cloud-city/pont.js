@@ -55,7 +55,7 @@ export function dessinerPont(vue, ecran, actions) {
   const { versions, reference } = vue;
   const pont = ecran.pont;
   if (versions.length < 2) {
-    return [el("p", { classe: "vide" }, "Il faut deux versions du même lot pour les comparer. Quand Lumen enverra une correction, tu verras ici chaque vente qui a fait bouger le total.")];
+    return [el("p", { classe: "vide" }, "Il faut deux versions du même lot pour les comparer. Quand Lumen enverra une correction, vous verrez ici chaque vente qui a fait bouger le total.")];
   }
   const choix = (nom, cle, valeur) => el("label", {}, `${nom} `,
     el("select", { "data-cle": cle, onchange: (e) => actions.comparer({ [cle === "pont-de" ? "de" : "vers"]: Number(e.target.value) }) },
@@ -65,7 +65,7 @@ export function dessinerPont(vue, ecran, actions) {
   if (!pont) return blocs;
   blocs.push(el("p", { classe: "constat" }, phrase(pont)));
   if (pont.changements.length) {
-    blocs.push(graphique(pont, ecran, actions), el("p", { classe: "doux" }, "Échelle resserrée autour des deux totaux, elle ne part pas de zéro. Choisis une vente pour voir ses lignes d'origine."));
+    blocs.push(graphique(pont, ecran, actions), el("p", { classe: "doux" }, "Échelle resserrée autour des deux totaux, elle ne part pas de zéro. Choisissez une vente pour voir ses lignes d'origine."));
   }
   blocs.push(...retour(pont, reference, ecran, actions));
   return blocs;
@@ -77,7 +77,7 @@ function retour(pont, reference, ecran, actions) {
   if (!vers.propre) return [el("p", {}, `La version ${vers.numero} a un rejet : elle ne peut pas devenir la référence.`)];
   return [el("form", { classe: "retour", onsubmit: (e) => { e.preventDefault(); actions.revenir(vers.version_id, new FormData(e.target).get("motif")); } },
     el("h3", {}, `Revenir à la version ${vers.numero} ?`),
-    el("p", {}, `Par défaut, rien ne change : ${euros(reference.ca_net_ct)} reste la référence. Un retour publie ${euros(vers.total_ct)} à la place et garde la trace de ta décision.`),
+    el("p", {}, `Par défaut, rien ne change : ${euros(reference.ca_net_ct)} reste la référence. Un retour publie ${euros(vers.total_ct)} à la place et garde la trace de votre décision.`),
     el("label", { for: "motif" }, "Motif, obligatoire"),
     el("input", { id: "motif", name: "motif", "data-cle": "motif", required: true, maxlength: 200, autocomplete: "off", valeur: ecran.motif, oninput: (e) => { ecran.motif = e.target.value; } }),
     el("button", { type: "submit", "data-cle": "revenir" }, `Publier ${euros(vers.total_ct)} à la place de ${euros(reference.ca_net_ct)}`))];
