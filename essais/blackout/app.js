@@ -267,7 +267,7 @@ function debriefing(a) {
     h("h2", {}, justes === 4 ? "Votre réponse tient" : justes === 0 ? "Votre réponse ne tient pas encore" : `${justes} point${justes > 1 ? "s" : ""} sur 4 ${justes > 1 ? "tiennent" : "tient"}`),
     tableau("Votre réponse face aux mesures", ["", "Votre réponse", "Face aux mesures"], [
       ligne("causes", "Cause", enListe(r.causes), "Regardez de nouveau : "),
-      ligne("preuves", "Preuves", d.preuves.map((p) => p.titre).join(" et "), `Elles laissent encore possible : ${enListe(d.debout)}.`),
+      ligne("preuves", "Preuves", d.preuves.map((p) => p.titre).join(" et "), `Elles laissent encore possible : ${enListe(d.debout)}.${d.a_revoir.preuves ? " Votre cause est juste, mais vos deux preuves ne suffisent pas à écarter les autres. Pour cela, regardez : " : ""}`),
       ligne("chiffre", "Chiffre", euros(r.chiffre), r.chiffre === g.mesures.centimes ? "C'est le total publié. Vérifiez-le ici : " : r.chiffre === g.prevision.centimes ? "C'est la prévision, pas une mesure. Regardez : " : "Regardez de nouveau : "),
       ligne("moment", "Certitude", MOMENTS[r.moment], "Regardez de nouveau : ")]),
     !visible && h("div", { class: "rang" }, h("span", {}, "Corrigez votre réponse et redemandez le débriefing, ou"), bouton("corrige", "voir le corrigé", () => { corrigesOuverts.add(a.id); dessiner("explication"); })),
@@ -280,7 +280,7 @@ function explication(a, d, g) {
     provenance(`${a.racine}/ventes.sqlite`, requetes("centimes", "distincts", "doublons_centimes")),
     messageMetier(d.message),
     h("h3", {}, "Ce que vous pouvez affirmer"),
-    h("p", {}, etiquette("oui", "Démontré."), ` ${g.causes.map((i) => CAUSES[i]).join(". ")}. ${g.defauts_sources.length ? "La table et la prévision" : "La table et les sources"} suffisent à l'établir.`),
+    h("p", {}, etiquette("oui", "Démontré."), ` ${g.causes.map((i) => CAUSES[i]).join(". ")}. ${d.suffisantes ? `Deux preuves suffisent à l'établir : ${d.suffisantes.map((t) => t.toLowerCase()).join(" et ")}.` : "Il faut recouper plus de deux preuves pour l'établir."}`),
     g.defauts_sources.length > 0 && h("p", {}, etiquette("non", "Sources abîmées."), ` ${g.defauts_sources.join(" ")} Il faut les redemander avant de reconstruire une copie.`),
     g.moment.statut !== "aucun" && h("p", {}, etiquette(...(g.moment.statut === "demontre" ? ["oui", "Démontré."] : ["doute", "Hypothèse."])), ` ${g.moment.texte}`),
     g.moment.manque && h("p", {}, h("strong", {}, "Ce qui manque pour trancher : "), `${g.moment.manque}.`),
@@ -311,7 +311,7 @@ function vueEmpecher() {
       a.scelles
         ? h("div", { class: "rang" }, c && bouton("repasser", "Passer L42 une fois de plus", () => agir("/api/corrige/repasser", {}, { annonce: "Passage supplémentaire exécuté." }), { class: "principal" }),
             bouton("rejouer", c ? "Recommencer sur une base neuve" : "Rejouer l'incident en mode corrigé", () => agir("/api/corrige/rejouer", {}, { annonce: "Incident rejoué en mode corrigé." }), { class: c ? null : "principal" }))
-        : [h("p", {}, "Avant de manipuler quoi que ce soit, protège les preuves : une copie et une empreinte par fichier."), h("div", { class: "rang" }, boutonSceller("principal"))]),
+        : [h("p", {}, "Avant de manipuler quoi que ce soit, protégez les preuves : une copie et une empreinte par fichier."), h("div", { class: "rang" }, boutonSceller("principal"))]),
     c && h("section", {},
       h("div", { class: "cote-a-cote" }, h("figure", {}, h("figcaption", {}, h("strong", {}, "Chargeur fragile")), mur("incident", { range: "identifiant", compact: true })), h("figure", {}, h("figcaption", {}, h("strong", {}, "Chargeur corrigé")), mur("corrige", { range: "identifiant", compact: true }))),
       tableau("Fragile et corrigé", ["Exécution", "Lignes", "Identifiants", "Total", "Traces au journal", "Empreinte des ventes"], [ligne(c.fragile), ...c.passages.map(ligne)], { n: [1, 2, 3, 4] }),

@@ -216,7 +216,7 @@ function afficherComparaison() {
   const [s, c] = [sommes.source.total_ct, sommes.cible.total_ct];
   const ecart = s === null || c === null ? null : c - s;
   const constats = d ? etat.dossier.constats.length : 0;
-  const lecture = ecart === null ? "Un des deux totaux manque" : ecart === 0 ? "Les totaux sont égaux" : `Les totaux diffèrent de ${euros(Math.abs(ecart))}`;
+  const lecture = ecart === null ? (s === c ? "Les deux totaux manquent" : "Un des deux totaux manque") : ecart === 0 ? "Les totaux sont égaux" : `Les totaux diffèrent de ${euros(Math.abs(ecart))}`;
   $("t1").textContent = !d ? `${lecture}. Est-ce une preuve ?`
     : etat.caduc ? "Dernier résultat, à recalculer"
     : constats ? `${lecture}${ecart === 0 ? ", et pourtant " : " et "}${nombre(constats, "constat bloque", "constats bloquent")}`
