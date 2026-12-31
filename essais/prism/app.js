@@ -104,7 +104,7 @@ async function charger(id) {
   try { E.etat = await lire("/api/etat"); }
   catch (e) {  // un fichier illisible : on l'explique, et « Relire » suffit après correction
     document.body.classList.add("bloque");
-    $("constat").textContent = "Prism ne peut pas lire le projet. Corrigez le fichier, puis relisez.";
+    $("constat").textContent = "L’outil ne peut pas lire le projet. Corrigez le fichier, puis relisez.";
     throw e;
   }
   await selectionner(id, true);

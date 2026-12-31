@@ -137,7 +137,7 @@
 
   function lireEtat(x) {
     try {
-      exiger(objet(x) && x.application === "fabrik", "Ce contenu ne vient pas de Fabrik.");
+      exiger(objet(x) && x.application === "fabrik", "Ce contenu ne vient pas de cet outil.");
       exiger(x.version === VERSION, "Version " + x.version + " non prise en charge.");
       const e = lireExperience(x);
       exiger(Array.isArray(x.figees) && x.figees.length === 2, "Les expériences figées manquent.");
@@ -155,14 +155,14 @@
 
   const ecrireEtat = (etat) => ({ application: "fabrik", version: VERSION, ...etat });
 
-  /* Le fichier exporté se lit dans Obsidian et se rouvre dans Fabrik : les données sont dans un bloc en fin de note. */
+  /* Le fichier exporté se lit dans Obsidian et se rouvre dans l’outil : les données sont dans un bloc en fin de note. */
   const blocDonnees = (etat) => "```json fabrik\n" + JSON.stringify(ecrireEtat(etat)).replaceAll("`", "\\u0060") + "\n```";
 
   function relire(texte) {
     const bloc = /```json fabrik\r?\n([\s\S]*?)\r?\n```/.exec(texte);
     if (!bloc) return { ok: false, message: texte.includes("# Fabrik")
       ? "Cette note vient de la première version : elle ne contient pas les données à relire."
-      : "Aucune donnée Fabrik dans ce fichier." };
+      : "Aucune donnée de l’outil dans ce fichier." };
     try { return lireEtat(JSON.parse(bloc[1])); }
     catch { return { ok: false, message: "Le bloc de données est abîmé." }; }
   }

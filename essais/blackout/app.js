@@ -105,7 +105,7 @@ function vueAccueil() {
     h("section", { class: "heros" },
       h("div", {},
         h("h1", {}, "Un total a bougé cette nuit. Faut-il le croire ?"),
-        h("p", { class: "chapeau" }, "Blackout vous entraîne à répondre avant la réunion : trouver la cause, annoncer le bon chiffre, puis empêcher que l'erreur revienne."),
+        h("p", { class: "chapeau" }, "Cet exercice vous entraîne à répondre avant la réunion : trouver la cause, annoncer le bon chiffre, puis empêcher que l'erreur revienne."),
         h("div", { class: "rang" }, lien(`incident/${commence ? suivante[0] : "enqueter"}`, commence ? `Reprendre l'incident : ${suivante[1].nom.toLowerCase()}` : "Commencer l'incident guidé", "bouton principal")),
         h("p", { class: "discret" }, "Compte une dizaine de minutes. Données fictives, tout reste dans votre navigateur.")),
       publie > 0 && facade(publie, prevu)),
@@ -477,7 +477,7 @@ function dessiner(cible) {
   }
   entete(etat.affaire, affaire && r.etape);
   $("contenu").replaceChildren(...[contenu(r)].flat(Infinity).filter(Boolean));
-  document.title = `${affaire ? `${ETAPES[r.etape].nom}, ${nomAffaire(r.page).toLowerCase()}` : r.page === "nuits" ? "Nuits inconnues" : "Accueil"} · Blackout`;
+  document.title = `${affaire ? `${ETAPES[r.etape].nom}, ${nomAffaire(r.page).toLowerCase()}` : r.page === "nuits" ? "Nuits inconnues" : "Accueil"} · Ventes en trop`;
   const el = focus && $(focus);
   if (el) { el.focus({ preventScroll: true }); if (cible) el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
 }

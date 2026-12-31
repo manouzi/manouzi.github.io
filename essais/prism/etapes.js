@@ -109,7 +109,7 @@ export function etapeSuivre({ agir, rafraichir, essayer }) {
   gauche.push(el("p", { class: "actions" }, estTable(n.objet) && bouton("Exporter cette analyse", "rapport", () => essayer.tenter(() => telecharger("/api/rapport?colonne=" + encodeURIComponent(s.noeud), "rapport-impact.md")))));
   const d = E.etat.dynamiques[E.face] ?? E.etat.dynamiques[s.noeud];
   const droite = d
-    ? [el("h2", {}, "Pourquoi Prism ne conclut pas"), el("p", {}, d.raison), d.definition_partielle && el("pre", {}, d.definition_partielle),
+    ? [el("h2", {}, "Pourquoi l’outil ne conclut pas"), el("p", {}, d.raison), d.definition_partielle && el("pre", {}, d.definition_partielle),
       el("p", {}, "Aucun lien n'est tracé. Ce n'est pas une preuve d'absence d'impact.", d.responsable && ` À vérifier auprès de : ${d.responsable}.`)]
     : chemins.length
       ? [el("h2", {}, "La preuve, étape par étape"), chemins.length > 1 && el("p", { class: "aide" }, `${chemins.length} chemins mènent à ce résultat. Voici le premier ; la carte les montre tous.`),
@@ -150,7 +150,7 @@ export function etapeEssayer({ agir, aller, essayer }) {
   const s = E.etat.simulation;
   const donnees = blocDonnees(agir);
   if (!s) return el("div", {}, el("div", { class: "vide" },
-    el("p", {}, "L'essai se fait dans une copie. Prism y renomme la colonne, laisse les vues telles quelles, puis interroge chacune. Vos fichiers ne changent pas."),
+    el("p", {}, "L'essai se fait dans une copie. L’outil y renomme la colonne, laisse les vues telles quelles, puis interroge chacune. Vos fichiers ne changent pas."),
     bouton("Essayer ce renommage", "essai", essayer.lancer, { class: "principal" })), donnees);
   const aCorriger = s.reparations.filter((r) => !r.faite);
   const vuesCreees = s.objets.filter((o) => o.creation_ok).length, muettes = s.objets.filter((o) => o.genre === "vue" && o.creation_ok && o.erreur).length;

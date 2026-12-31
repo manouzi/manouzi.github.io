@@ -90,7 +90,7 @@
   function prochaine(etat, a) {
     const { projet: p, plan, faits } = etat;
     if (!M.postesActifs(p).length) return { texte: "Rends les trois postes disponibles pour recommencer.", action: "postes", libelle: "Tout rendre disponible" };
-    if (a.fin === null) return { texte: "Glissez " + liste(sansPoste(p, plan)) + " sur une piste disponible.", action: "chercher", libelle: "Laisser Fabrik placer" };
+    if (a.fin === null) return { texte: "Glissez " + liste(sansPoste(p, plan)) + " sur une piste disponible.", action: "chercher", libelle: "Laisser l’outil placer" };
     if (a.finReference === null) return { texte: "Rends PC 1 disponible pour savoir si répartir fait gagner du temps.", action: "postes", libelle: "Tout rendre disponible" };
     const seuil = a.seuil.type === "seuil" ? a.seuil.T : null;
     if (!faits.reparti) return { texte: "Glissez B sur la piste du Mac : pouvez-vous battre PC 1 ?", action: "essai", libelle: "Montrer une répartition" };
@@ -204,7 +204,7 @@
   }
 
   const LIMITES = [
-    "Rien n’est mesuré par Fabrik : les durées sont fictives ou saisies à la main.",
+    "Rien n’est mesuré par l’outil : les durées sont fictives ou saisies à la main.",
     "Chaque transfert dure T, quels que soient le fichier, le sens et le nombre d’échanges simultanés.",
     "Un transfert ne ralentit pas les calculs. Pannes et temps de mise en route sont ignorés.",
     "Le retour du résultat final après C n’est pas compté.",
@@ -223,7 +223,7 @@
       "- Postes disponibles : " + (liste(M.postesActifs(p).map(poste)) || "aucun"), "",
       "| Tâche | " + M.MACHINES.map(poste).join(" | ") + " |", "| --- | ---: | ---: | ---: |"];
     for (const t of M.TACHES) l.push("| " + t + ". " + cellule(p.noms[t]) + " | " + M.MACHINES.map((m) => P.ecrireEssais(p.mesures[t][m])).join(" | ") + " |");
-    l.push("", "Durées en secondes. Plusieurs valeurs dans une case : plusieurs essais, Fabrik retient la médiane. C a besoin des résultats de A et de B.",
+    l.push("", "Durées en secondes. Plusieurs valeurs dans une case : plusieurs essais, l’outil retient la médiane. C a besoin des résultats de A et de B.",
       "", "## Affectations et durées", "", "| Tâche | Poste | Début | Durée | Fin |", "| --- | --- | ---: | ---: | ---: |");
     for (const t of M.TACHES) {
       const x = a.sim.taches[t];

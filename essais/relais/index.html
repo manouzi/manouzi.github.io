@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Relais</title>
+<title>Reprendre une analyse ailleurs</title>
 <style>
 /* Une seule grammaire visuelle : trait plein = su, tirets = à vérifier ou hors de la page, jaune = le geste à faire. */
 :root {
@@ -230,7 +230,7 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
 </head>
 <body>
 <header>
-  <span class="marque">Relais</span>
+  <span class="marque">Reprise</span>
   <nav aria-label="Trajet d’un relais">
     <button type="button" data-vue="accueil"><span class="long">Mes sujets</span><span class="court">Sujets</span></button>
     <span class="ecart"></span>
@@ -250,7 +250,7 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
 
   <section id="vue-accueil" aria-labelledby="titre-accueil" hidden>
     <h1 id="titre-accueil" tabindex="-1">Où en étiez-vous ?</h1>
-    <p class="discret">Relais garde votre question, votre preuve et votre prochain geste quand vous changez de machine.</p>
+    <p class="discret">L’outil garde votre question, votre preuve et votre prochain geste quand vous changez de machine.</p>
     <div id="en-cours" class="avis" hidden><span id="en-cours-texte" class="texte"></span><button type="button" id="continuer">Continuer</button></div>
     <div class="portes">
       <button type="button" class="porte principal" id="ouvrir"><strong>Je reprends</strong><span>Ouvrez le fichier transféré ici, ou tous vos relais d’un coup.</span></button>
@@ -339,7 +339,7 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
           <div class="onglets"><button type="button" id="voir-json" aria-pressed="true">Fichier JSON</button><button type="button" id="voir-md" aria-pressed="false">Note Markdown</button></div>
           <p class="aide texte" id="nom-sortie"></p>
           <div id="brut" class="brut" tabindex="0" role="region" aria-label="Contenu exact du fichier"></div>
-          <p><strong>Ce fichier est en clair.</strong> Toute personne qui y accède peut le lire. Relais ne l’envoie nulle part.</p>
+          <p><strong>Ce fichier est en clair.</strong> Toute personne qui y accède peut le lire. L’outil ne l’envoie nulle part.</p>
           <p id="refus-sortie" class="avis erreur" role="alert" hidden></p>
           <div class="actions">
             <button type="button" class="principal" id="exporter-json">Exporter le JSON</button>
@@ -357,7 +357,7 @@ body.depot { outline: 4px dashed var(--cherche); outline-offset: -8px; }
 
   <section id="vue-message" aria-labelledby="titre-message" hidden>
     <h1 id="titre-message" tabindex="-1">Demander un avis à Claude ou Codex</h1>
-    <p class="discret">Relais prépare le texte et s’arrête là. Vous le copiez et vous le collez vous-même.</p>
+    <p class="discret">L’outil prépare le texte et s’arrête là. Vous le copiez et vous le collez vous-même.</p>
     <div class="deux">
       <div class="bloc"><label for="message"><strong>Message préparé</strong></label>
         <textarea id="message" rows="20" readonly placeholder="Cochez au moins un champ rempli."></textarea>
@@ -1097,7 +1097,7 @@ const Moteur = (() => {
     $('formulaire').replaceChildren(...blocs,
       el('div', { classe: 'champ', role: 'group', 'aria-labelledby': 'reperes-titre' },
         el('span', { classe: 'etiquette', id: 'reperes-titre', texte: 'Repères, trois au maximum' }),
-        el('span', { classe: 'aide', texte: 'Un nom de fichier, une page, une référence de test. Relais n’ouvre rien.' }), ...reperes),
+        el('span', { classe: 'aide', texte: 'Un nom de fichier, une page, une référence de test. L’outil n’ouvre rien.' }), ...reperes),
       champ('s-machine', 'Nom de cette machine', 'Facultatif. Écrit dans les versions que vous créez ici.', machine),
       el('div', { classe: 'actions' }, el('button', { type: 'submit', classe: 'principal', texte: 'Voir ce qui va sortir' }), bouton('Relire la fiche', () => montrer('reprise'))));
   }
@@ -1262,7 +1262,7 @@ const Moteur = (() => {
   function etapeEssai(nom) { for (const e of ['depart', 'reponse', 'bilan']) $(`essai-${e}`).hidden = e !== nom; }
   function arreterChrono() { chrono = null; $('chrono').hidden = true; etapeEssai('depart'); }
   function rendreEssai() {
-    if (!essais.length) { $('essais').replaceChildren(el('p', { classe: 'discret', texte: 'Aucun essai. Relais n’affiche que ce que vous mesurez.' })); return; }
+    if (!essais.length) { $('essais').replaceChildren(el('p', { classe: 'discret', texte: 'Aucun essai. L’outil n’affiche que ce que vous mesurez.' })); return; }
     const cellule = (t) => t.replace(/\s+/g, ' ').replace(/\|/g, '/');
     const releve = el('textarea', { rows: 4, readonly: true, id: 'releve' });
     releve.value = essais.map((e) => `| ${[e.date, cellule(e.trajet), '', e.affiche, e.juste, cellule(e.manque)].join(' | ')} |`).join('\n');
@@ -1351,7 +1351,7 @@ const Moteur = (() => {
   window.addEventListener('beforeunload', (e) => { ecrireMemoire(); if (modifie() || essais.length) e.preventDefault(); });
 
   /* ---------- Démarrage ---------- */
-  $('version').textContent = `Relais ${M.VERSION}`;
+  $('version').textContent = `Version ${M.VERSION}`;
   const retrouve = restaurer();
   if (!carnet.size) chargerExemples();
   remplirFormulaire();

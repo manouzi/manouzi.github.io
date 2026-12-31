@@ -76,7 +76,7 @@
   }
 
   window.addEventListener("storage", (e) => {
-    if (e.key === CLE) annoncerReprise("Fabrik a été modifié dans un autre onglet. Recharger la page pour reprendre cette version, sinon la prochaine action ici la remplacera.");
+    if (e.key === CLE) annoncerReprise("L’expérience a été modifiée dans un autre onglet. Recharger la page pour reprendre cette version, sinon la prochaine action ici la remplacera.");
   });
 
   /* ---------- Éléments persistants ---------- */
@@ -741,7 +741,7 @@
   $("fichier").addEventListener("change", async () => {
     const f = $("fichier").files[0];
     if (!f) return;
-    const lu = f.size > 1e6 ? { ok: false, message: "Ce fichier est trop gros pour une note Fabrik." } : P.relire(await f.text());
+    const lu = f.size > 1e6 ? { ok: false, message: "Ce fichier est trop gros pour une note de cet outil." } : P.relire(await f.text());
     $("fichier").value = "";
     if (!lu.ok) { $("annonce-export").textContent = lu.message + " Rien n’a changé."; return; }
     geste("ouverture de la note", () => { etat = lu.etat; });

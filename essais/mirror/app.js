@@ -41,7 +41,7 @@ async function appeler(chemin, corps) {
       body: JSON.stringify(corps),
     });
   } catch {
-    throw new Error("Mirror ne répond plus. Relancez « uv run python -m mirror », puis rechargez la page.");
+    throw new Error("L’outil ne répond plus. Relancez « uv run python -m mirror », puis rechargez la page.");
   }
   if (reponse.ok) return reponse;
   const erreur = new Error((await reponse.json()).erreur);
@@ -354,7 +354,7 @@ function choisir(id) {
 }
 
 function calcul(p) {
-  if (!p.comparee) return "Écart non calculé : Mirror ne remplace jamais une valeur absente, illisible ou en double.";
+  if (!p.comparee) return "Écart non calculé : l’outil ne remplace jamais une valeur absente, illisible ou en double.";
   const [s, c] = [p.source[0].centimes, p.cible[0].centimes];
   const terme = (n) => (n < 0 ? `(−${Math.abs(n)})` : String(n));
   const resultat = p.ecart_ct < 0 ? `−${Math.abs(p.ecart_ct)}` : p.ecart_ct > 0 ? `+${p.ecart_ct}` : "0";
@@ -594,7 +594,7 @@ function afficherDecision() {
   const d = derniere.diagnostic;
   const constats = dossier.constats;
   remplir($("bilan"),
-    h("p", {}, `Livraison ${derniere.livraison}${derniere.simulation ? " (simulation)" : ""}. Avis de Mirror : `, h("strong", {}, d.avis.libelle), `. ${d.couverture.cles_comparees} pièces comparées.`),
+    h("p", {}, `Livraison ${derniere.livraison}${derniere.simulation ? " (simulation)" : ""}. Avis de l’outil : `, h("strong", {}, d.avis.libelle), `. ${d.couverture.cles_comparees} pièces comparées.`),
     constats.length > 0 && h("ul", { class: "bilan" }, constats.slice(0, 50).map((c) => h("li", {},
       h("span", { class: `etat ${c.etat}` }, ETATS[c.etat]),
       h("span", {}, c.message, c.arbitrage && h("small", {}, `${CHOIX[c.arbitrage.choix]} : ${c.arbitrage.motif}`)),
